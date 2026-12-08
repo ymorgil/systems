@@ -1,4 +1,4 @@
-"""Copia biu/utXX (todo menos la carpeta soluciones) del repo privado a docs/12biu/utXX y genera un index.md por UT.
+"""Copia biu/utXX (todo menos la carpeta soluciones) del repo privado a docs/12biu/utXX y genera la página docs/12biu/repositorio.md.
 
 Uso:  python scripts/sync_biu.py <ruta a la carpeta biu del repo privado>
 Lo usan la Action de despliegue y previsualizar.bat. Las soluciones nunca se copian.
@@ -21,14 +21,15 @@ DOCS = Path(__file__).resolve().parent.parent / "docs" / "12biu"
 
 
 def listado(ut: str, carpeta: Path) -> list[str]:
+    """Filas de la tabla de una UT. Enlaces relativos a docs/12biu (donde está repositorio.md)."""
     filas = []
-    for f in sorted(p for p in carpeta.rglob("*") if p.is_file() and p.name != "index.md"):
+    for f in sorted(p for p in carpeta.rglob("*") if p.is_file()):
         rel = f.relative_to(carpeta).as_posix()
-        enlace = quote(rel)
+        enlace = f"{ut}/{quote(rel)}"
         if f.suffix == ".md":
             abrir = f"[Leer]({enlace}) 🔒"
         elif f.suffix == ".ipynb":
-            abrir = f"[Abrir en Colab]({COLAB}/{ut}/{enlace}){{:target=\"_blank\"}} · [Descargar]({enlace})"
+            abrir = f"[Abrir en Colab]({COLAB}/{enlace}){{:target=\"_blank\"}} · [Descargar]({enlace})"
         elif f.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".gif"}:
             continue  # imágenes de los enunciados
         else:
@@ -39,6 +40,13 @@ def listado(ut: str, carpeta: Path) -> list[str]:
 
 def main() -> None:
     origen = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    pagina = [
+        "---", 'level: ""', "---", "",
+        "# Repositorio", "",
+        "Materiales del módulo por unidad de trabajo. Los cuadernos se abren directamente en "
+        "Google Colab (recuerda **Archivo › Guardar una copia en Drive**). Los enunciados "
+        "marcados con 🔒 piden la contraseña del módulo.", "",
+    ]
     for ut, titulo in UTS.items():
         destino = DOCS / ut
         if destino.exists():
@@ -49,18 +57,13 @@ def main() -> None:
             shutil.copytree(carpeta, destino, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns(".gitkeep", "soluciones"))
         filas = listado(ut, destino)
-        cuerpo = (["| Archivo | Abrir |", "|---|---|", *filas] if filas
-                  else ["!!! info \"Todavía no hay materiales\"",
-                        "    Esta carpeta se rellena cuando empecemos la unidad."])
-        (destino / "index.md").write_text("\n".join([
-            "---", 'level: ""', "---", "",
-            f"# {ut.upper()} · {titulo}", "",
-            "Materiales de la unidad. Los cuadernos se abren directamente en Google Colab "
-            "(recuerda **Archivo › Guardar una copia en Drive**). Los enunciados marcados "
-            "con 🔒 piden la contraseña del módulo.", "",
-            *cuerpo, "",
-        ]), encoding="utf-8")
+        pagina += [f"## {ut.upper()} · {titulo}", ""]
+        pagina += (["| Archivo | Abrir |", "|---|---|", *filas] if filas
+                   else ["!!! info \"Todavía no hay materiales\"",
+                         "    Esta unidad se rellena cuando empecemos con ella."])
+        pagina.append("")
         print(f"{ut}: {len(filas)} archivos")
+    (DOCS / "repositorio.md").write_text("\n".join(pagina), encoding="utf-8")
 
 
 if __name__ == "__main__":
