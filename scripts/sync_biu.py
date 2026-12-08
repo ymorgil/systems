@@ -45,7 +45,7 @@ def filas_ut(ut: str, carpeta: Path) -> list[str]:
             continue  # imágenes de los enunciados
         else:
             abrir = a(url, "Descargar")
-        filas.append(f"<tr><td {CELDA}><code>{escape(rel)}</code></td><td {CELDA}>{abrir}</td></tr>")
+        filas.append(f"<tr><td {CELDA}>{escape(rel)}</td><td {CELDA}>{abrir}</td></tr>")
     return filas
 
 
