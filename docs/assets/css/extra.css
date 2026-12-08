@@ -2,27 +2,68 @@
   max-width: 100%;
 }
 
-h1 {
-  
-  font-weight: 700;
-  font-weight: 600 !important; /* Fuerza el grosor al máximo (Ultra-Bold) */
+/*--------------------------------------------------------------------------------------------------------------------
+TÍTULOS H1 (#): centrados, más gruesos y en el morado del tema, con una línea degradada debajo
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset h1 {
+  color: #4527a0;                       /* Deep purple 800: más destacado que el texto */
+  font-weight: 800 !important;
+  letter-spacing: .01em;
   text-align: center;
+  margin-bottom: 1.2em;
+}
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 5em;
+  height: 4px;
+  margin: .45em auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #7e57c2 0%, #3f51b5 50%, #26a69a 100%);
+}
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: #b39ddb;
+}
+[data-md-color-scheme="slate"] .md-typeset h1::after {
+  background: linear-gradient(90deg, #9575cd 0%, #7986cb 50%, #4db6ac 100%);
 }
 
-/* Resaltar los títulos H2 (##) */
-h2 {
-  color: #777;         /* Color Índigo estándar (puedes usar también #4b0082 para índigo oscuro) */
-  font-weight: 600 !important; /* Fuerza el grosor al máximo (Ultra-Bold) */
-  border-bottom: 3px solid #777; /* Línea inferior a juego con el color índigo */
-  padding-bottom: 3px;    /* Espacio entre el texto y la línea */
-  margin-top: 33px;       /* Espacio superior para separar del párrafo anterior */
+/*--------------------------------------------------------------------------------------------------------------------
+TÍTULOS H2 (##): banda con borde izquierdo y degradado suave
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset h2 {
+  color: #3f4a7a;
+  font-weight: 700 !important;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  border-bottom: none;
+  border-left: 5px solid #9fa8da;
+  border-radius: 0 12px 12px 0;
+  padding: .45em .9em;
+  margin-top: 2.2em;
+  background: linear-gradient(90deg, #f1f3fb 0%, #f3fafb 60%, transparent 100%);
+  box-shadow: none;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  color: #c5cae9;
+  border-left-color: #7986cb;
+  background: linear-gradient(90deg, rgba(57,73,171,.35) 0%, rgba(0,151,167,.15) 60%, transparent 100%);
 }
 
-/* Resaltar los títulos H3 (###) */
-h3 {
-  color: #36a8b7;       /* Color naranja para contrastar */
-  font-weight: 600 !important; /* Fuerza el grosor al máximo (Ultra-Bold) */
-  margin-top: 22px;
+/*--------------------------------------------------------------------------------------------------------------------
+TÍTULOS H3 (###): color base del tema, negrita y pequeña marca lateral
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset h3 {
+  color: #5e35b1;                       /* Deep purple 600: color primario del tema */
+  font-weight: 700 !important;
+  margin-top: 1.8em;
+  padding-left: .6em;
+  border-left: 3px solid #b39ddb;
+  line-height: 1.3;
+}
+[data-md-color-scheme="slate"] .md-typeset h3 {
+  color: #80cbc4;                       /* Teal claro: primario del modo oscuro */
+  border-left-color: #4db6ac;
 }
 
 /*Justificación del texto de las listas y los párrafos*/
@@ -132,4 +173,4 @@ Clase específica para negrita en Arial Negra y Mayúsculas
   background-color: #383838;
   padding: 2px 6px;
   border-radius: 4px;
-}
+}

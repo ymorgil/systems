@@ -2860,7 +2860,7 @@ El método de Euclides es el siguiente:
 
 ### Introducción a Python (Google Colab)
 
-# $\color{cyan}{\text{INTRODUCCIÓN PYTHON}}$
+# INTRODUCCIÓN PYTHON
 
 Python es un lenguaje de programación ampliamente utilizado en: análisis de datos, automatización de tareas, web scraping, machine learning, data science, desarrollo de videojuegos, interfaces gráficos o finanzas.
 
@@ -2917,7 +2917,7 @@ else:
 
 ```
 
-# $\color{cyan}{\text{VARIABLES, TIPOS DE DATOS Y OPERADORES}}$
+# VARIABLES, TIPOS DE DATOS Y OPERADORES
 
 ## Variables
 
@@ -3318,7 +3318,7 @@ print(a * b ** c )
 print(a + b * c / d)
 ```
 
-# $\color{cyan}{\text{ESTRUCTURAS DE CONTROL}}$
+# ESTRUCTURAS DE CONTROL
 ⚠️ **Atención**: Recordar el identado en este tipo de estructuras.
 
 ##Estructura secuencial
@@ -3514,7 +3514,7 @@ for nombre, edad in zip(nombres, edades):   # Ejemplo uso del zip
     print(f"{nombre} tiene {edad} años.")
 ```
 
-# $\color{cyan}{\text{FUNCIONES}}$
+# FUNCIONES
 
 Una función se define usando la palabra clave def, seguida del nombre de la función y paréntesis () que pueden incluir parámetros.
 
@@ -3549,7 +3549,7 @@ print(f"La suma es {suma}")
 print(f"La media es {media}")
 ```
 
-# $\color{cyan}{\text{EXCEPCIONES}}$
+# EXCEPCIONES
 
 * El **try** le permite probar un bloque de código en busca de errores.
 
@@ -3578,7 +3578,7 @@ finally:
     print(valorNumerico + 3)
 ```
 
-# $\color{cyan}{\text{MÓDULOS}}$
+# MÓDULOS
 
 Un módulo es un archivo que contiene definiciones y declaraciones de Python (funciones, clases, variables) que puedes reutilizar en otros programas. Los módulos son una forma de organizar el código, permitiendo dividirlo en diferentes archivos para que sea más fácil de mantener y reutilizar.
 
@@ -3711,7 +3711,7 @@ print(ye.sumar(3, 5))
 
 ```
 
-# $\color{cyan}{\text{REFERENCIAS BIBLIOGRÁFICAS}}$
+# REFERENCIAS BIBLIOGRÁFICAS
 
 *   [El libro de Python](https://ellibrodepython.com/)
 *   [W3schools-Python](https://www.w3schools.com/python/default.asp)
@@ -4017,7 +4017,7 @@ print("MCD: ", CalcularMCD(numero1,numero2))
 
 
 
-# $\color{cyan}{\text{SUPUESTO 7.1}}$
+# SUPUESTO 7.1
 
 Desarrollar un script en Python “nombrepy.py” que presente un menú interactivo en la consola, permitiendo al usuario seleccionar entre diferentes opciones,
 •	Debe ejecutarse en un bucle, mostrando el menú nuevamente tras completar una opción, excepto cuando el usuario seleccione la opción 0.
