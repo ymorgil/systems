@@ -1,4 +1,4 @@
-"""Copia biu/utXX/apuntes del repo privado a docs/12biu/utXX y genera un index.md por UT.
+"""Copia biu/utXX (todo menos la carpeta soluciones) del repo privado a docs/12biu/utXX y genera un index.md por UT.
 
 Uso:  python scripts/sync_biu.py <ruta a la carpeta biu del repo privado>
 Lo usan la Action de despliegue y previsualizar.bat. Las soluciones nunca se copian.
@@ -44,10 +44,10 @@ def main() -> None:
         if destino.exists():
             shutil.rmtree(destino)
         destino.mkdir(parents=True)
-        apuntes = origen / ut / "apuntes" if origen else None
-        if apuntes and apuntes.is_dir():
-            shutil.copytree(apuntes, destino, dirs_exist_ok=True,
-                            ignore=shutil.ignore_patterns(".gitkeep"))
+        carpeta = origen / ut if origen else None
+        if carpeta and carpeta.is_dir():
+            shutil.copytree(carpeta, destino, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns(".gitkeep", "soluciones"))
         filas = listado(ut, destino)
         cuerpo = (["| Archivo | Abrir |", "|---|---|", *filas] if filas
                   else ["!!! info \"Todavía no hay materiales\"",

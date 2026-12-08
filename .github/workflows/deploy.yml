@@ -6,7 +6,7 @@ on:
          - main
    # Botón "Run workflow" en la pestaña Actions
    workflow_dispatch:
-   # Aviso automático desde el repo privado al cambiar biu/utXX/apuntes
+   # Aviso automático desde el repo privado al cambiar biu/utXX
    repository_dispatch:
       types: [biu-apuntes]
 
@@ -43,7 +43,7 @@ jobs:
            with:
               python-version: "3.x"
 
-         # Copia biu/utXX/apuntes -> docs/12biu/utXX y crea el índice de cada UT
+         # Copia biu/utXX (sin soluciones) -> docs/12biu/utXX y crea el índice de cada UT
          # (las soluciones no se copian)
          - name: Copiar apuntes a docs/12biu
            run: |

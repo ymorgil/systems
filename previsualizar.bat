@@ -1,6 +1,6 @@
 @echo off
 rem Previsualiza la web en local con los apuntes de BIU del repo privado.
-rem Copia ..\privado\biu\utXX\apuntes -> docs\12biu\utXX (carpeta ignorada por git)
+rem Copia ..\privado\biu\utXX (sin soluciones) -> docs\12biu\utXX (carpeta ignorada por git)
 rem y lanza "mkdocs serve". Las soluciones nunca se copian.
 chcp 65001 >nul
 cd /d "%~dp0"
