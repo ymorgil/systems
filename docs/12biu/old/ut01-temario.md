@@ -1,6 +1,6 @@
 # **📦 UT01 · Gestión de soluciones con sistemas de almacenamiento y herramientas del centro de datos**
 
-![Ciclo de vida del dato: ingesta, almacenamiento, procesamiento y analítica](../assets/img/biu/ut01-diagrama.svg)
+![Ciclo de vida del dato: ingesta, almacenamiento, procesamiento y analítica](../../assets/img/biu/ut01-diagrama.svg)
 
 ## Resultado de aprendizaje y criterios de evaluación
 

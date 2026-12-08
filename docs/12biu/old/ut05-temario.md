@@ -1,6 +1,6 @@
 # **📈 UT05 · Validación de técnicas Big Data en la toma de decisiones en Inteligencia de Negocio (BI)**
 
-![Proceso KDD: de los datos en bruto a la decisión de negocio](../assets/img/biu/ut05-diagrama.svg)
+![Proceso KDD: de los datos en bruto a la decisión de negocio](../../assets/img/biu/ut05-diagrama.svg)
 
 ## Resultado de aprendizaje y criterios de evaluación
 

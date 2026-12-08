@@ -5,18 +5,11 @@ rem y lanza "mkdocs serve". Las soluciones nunca se copian.
 chcp 65001 >nul
 cd /d "%~dp0"
 
-set "PRIV=..\privado\biu"
-if not exist "%PRIV%" (
-  echo No encuentro %PRIV%. El repo privado debe estar junto a systems.
+if not exist "..\privado\biu" (
+  echo No encuentro ..\privado\biu. El repo privado debe estar junto a systems.
   pause & exit /b 1
 )
-
-for %%U in (ut01 ut02 ut03 ut04 ut05) do (
-  if exist "%PRIV%\%%U\apuntes" (
-    robocopy "%PRIV%\%%U\apuntes" "docs\12biu\%%U" /MIR /XF .gitkeep /NFL /NDL /NJH /NJS /NP >nul
-    echo Copiados apuntes de %%U
-  )
-)
+python scripts\sync_biu.py ..\privado\biu
 
 rem Contrasenas de prueba si no estan definidas (solo para ver la web en local)
 if not defined PASS_ADD set "PASS_ADD=local"

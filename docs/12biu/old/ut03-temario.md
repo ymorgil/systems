@@ -1,6 +1,6 @@
 # **🛡️ UT03 · Generación de mecanismos de integridad de los datos**
 
-![Sumas de verificación y réplicas en un sistema de ficheros distribuido](../assets/img/biu/ut03-diagrama.svg)
+![Sumas de verificación y réplicas en un sistema de ficheros distribuido](../../assets/img/biu/ut03-diagrama.svg)
 
 ## Resultado de aprendizaje y criterios de evaluación
 

@@ -39,22 +39,15 @@ jobs:
               path: _privado
               sparse-checkout: biu
 
-         # Copia biu/utXX/apuntes -> docs/12biu/utXX (las soluciones no se copian)
-         - name: Copiar apuntes a docs/12biu
-           if: env.PRIVADO_TOKEN != ''
-           run: |
-              for d in _privado/biu/ut*/apuntes; do
-                 [ -d "$d" ] || continue
-                 ut=$(basename "$(dirname "$d")")
-                 mkdir -p "docs/12biu/$ut"
-                 cp -r "$d"/. "docs/12biu/$ut/"
-                 rm -f "docs/12biu/$ut/.gitkeep"
-              done
-              rm -rf _privado
-              ls -R docs/12biu | head -50
-
          - uses: actions/setup-python@v5
            with:
               python-version: "3.x"
+
+         # Copia biu/utXX/apuntes -> docs/12biu/utXX y crea el índice de cada UT
+         # (las soluciones no se copian)
+         - name: Copiar apuntes a docs/12biu
+           run: |
+              python scripts/sync_biu.py _privado/biu
+              rm -rf _privado
          - run: pip install mkdocs mkdocs-material mkdocs-glightbox mkdocs-encryptcontent-plugin
          - run: mkdocs gh-deploy --force

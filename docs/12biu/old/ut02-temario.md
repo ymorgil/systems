@@ -1,6 +1,6 @@
 # **⚡ UT02 · Gestión de sistemas de almacenamiento y ecosistemas Big Data**
 
-![Capas del ecosistema de procesamiento Big Data](../assets/img/biu/ut02-diagrama.svg)
+![Capas del ecosistema de procesamiento Big Data](../../assets/img/biu/ut02-diagrama.svg)
 
 ## Resultado de aprendizaje y criterios de evaluación
 

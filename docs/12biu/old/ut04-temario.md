@@ -1,6 +1,6 @@
 # **📊 UT04 · Monitorización, optimización y solución de problemas**
 
-![Del nodo a la métrica, de la métrica al panel de control](../assets/img/biu/ut04-diagrama.svg)
+![Del nodo a la métrica, de la métrica al panel de control](../../assets/img/biu/ut04-diagrama.svg)
 
 ## Resultado de aprendizaje y criterios de evaluación
 
