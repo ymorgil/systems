@@ -37,7 +37,7 @@ def filas_ut(ut: str, carpeta: Path) -> list[str]:
         rel = f.relative_to(carpeta).as_posix()
         url = f"{BASE}/{ut}/{quote(rel)}"
         if f.suffix == ".md":
-            abrir = a(url[:-3] + "/", "Leer") + " 🔒"
+            abrir = a(url[:-3] + "/", "Leer")
         elif f.suffix == ".ipynb":
             abrir = (a(f"{COLAB}/{ut}/{quote(rel)}", "Abrir en Colab", True)
                      + " · " + a(url, "Descargar"))
@@ -75,8 +75,7 @@ def main() -> None:
         "---", 'level: ""', "---", "",
         "# Repositorio de BIU", "",
         "Materiales del módulo por unidad de trabajo. Los cuadernos se abren directamente en "
-        "Google Colab (recuerda **Archivo › Guardar una copia en Drive**). Los enunciados "
-        "marcados con 🔒 piden la contraseña del módulo.", "",
+        "Google Colab (recuerda **Archivo › Guardar una copia en Drive**).", "",
         *tabla, "",
     ]
     (DOCS / "repositorio.md").write_text("\n".join(pagina), encoding="utf-8")
