@@ -66,7 +66,6 @@ def main() -> None:
             f'<tr><th colspan="2" style="background:{color};color:#000;font-weight:700;'
             f'font-size:1.05em;padding:.7em 1em;text-align:left">'
             f"{ut.upper()} · {escape(titulo)}</th></tr>")
-        tabla.append(f'<tr><th {CELDA}>Archivo</th><th {CELDA}>Abrir</th></tr>')
         tabla += filas or [f'<tr><td colspan="2" {CELDA}><em>Todavía no hay materiales: '
                            "se añaden cuando empecemos la unidad.</em></td></tr>"]
         print(f"{ut}: {len(filas)} archivos")
