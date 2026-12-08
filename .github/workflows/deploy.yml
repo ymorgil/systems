@@ -13,6 +13,11 @@ on:
 permissions:
    contents: write
 
+# Si coinciden dos despliegues, el segundo espera al primero (evita choques al subir gh-pages)
+concurrency:
+   group: deploy-gh-pages
+   cancel-in-progress: false
+
 jobs:
    deploy:
       runs-on: ubuntu-latest
