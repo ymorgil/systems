@@ -1,0 +1,3519 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ymorgil.github.io/systems/05scripting/01entorno/">
+      
+      
+        <link rel="prev" href="../../04cloud/ec2/">
+      
+      
+        <link rel="next" href="../01vscode-git/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Entorno - Repositorio de Yeray Moreno</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/css/cards.css">
+    
+      <link rel="stylesheet" href="../../assets/css/seccion.css">
+    
+      <link rel="stylesheet" href="../../assets/css/practica.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#preparar-el-entorno-de-trabajo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Repositorio de Yeray Moreno" class="md-header__button md-logo" aria-label="Repositorio de Yeray Moreno" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Repositorio de Yeray Moreno
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Entorno
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo" aria-label="Modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="green" aria-label="Modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Repositorio de Yeray Moreno" class="md-nav__button md-logo" aria-label="Repositorio de Yeray Moreno" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="logo">
+
+    </a>
+    Repositorio de Yeray Moreno
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curso 26/27
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Curso 26/27
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01curso/01Pautas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pautas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01curso/02maquinasbase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Máquinas base
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01curso/03Veyon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veyon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02virtual/01introducci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02virtual/02vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02virtual/03proxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenedores
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenedores
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03contenedores/01docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03contenedores/02docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker práctico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03contenedores/03kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cloud
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04cloud/01introcloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04cloud/02aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04cloud/ec2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EC2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entorno
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entorno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#winget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 winget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#windows-subsystem-for-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🐧 Windows Subsystem for Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🐧 Windows Subsystem for Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#activacion-y-puesta-en-marcha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activación y puesta en marcha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conflictos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflictos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-studio-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📟 Visual Studio Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📟 Visual Studio Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primeros-pasos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primeros pasos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extensiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extensiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-integrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal integrada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proyectos-y-carpetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proyectos y carpetas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atajos-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atajos útiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#primer-script-hola-mundo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👋 Primer script: hola mundo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🐺 GITHUB
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01vscode-git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode y Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05powershell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PowerShell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06powershell-dominios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Powershell-dominios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../100-ejercicios-bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitorización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitorización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06monitor/nagios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nagios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06monitor/zabbix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zabbix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06monitor/prometheus-grafana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus y Grafana
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06monitor/elastic-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Elastic Stack (ELK)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automatización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Automatización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07automa/ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07automa/vagrant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vagrant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07automa/terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligencia Artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligencia Artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08ia/impacto-ia-sistemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impacto de la IA en sistemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08ia/entrenar-llm-local/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrenar LLM local
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10">
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11add/00-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11add/ut01-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11add/ut02-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11add/ut03-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11add/ut04-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11">
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIU
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BIU
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/00-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/repositorio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repositorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_3">
+        
+          
+          <label class="md-nav__link" for="__nav_11_3" id="__nav_11_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    old
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    old
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut01-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut01-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut01-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut02-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut02-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut02-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut03-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut03-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut03-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut04-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut04-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut04-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut05-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT05 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut05-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT05 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/ut05-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT05 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12biu/old/99-recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12">
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DJK
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DJK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13djk/00-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13djk/ut01-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13djk/ut01-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13djk/ut02-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13djk/ut02-gafa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Gafas Meta Quest 2
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#winget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 winget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#windows-subsystem-for-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🐧 Windows Subsystem for Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🐧 Windows Subsystem for Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#activacion-y-puesta-en-marcha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activación y puesta en marcha
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conflictos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflictos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-studio-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📟 Visual Studio Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📟 Visual Studio Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primeros-pasos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primeros pasos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extensiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extensiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-integrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal integrada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proyectos-y-carpetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proyectos y carpetas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atajos-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atajos útiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#primer-script-hola-mundo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👋 Primer script: hola mundo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🐺 GITHUB
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="preparar-el-entorno-de-trabajo"><strong>🛠️ Preparar el entorno de trabajo</strong></h1>
+<p>Antes de escribir el primer script necesitamos montar en nuestro equipo Windows un <strong>entorno de trabajo</strong> completo, el mismo que usaremos durante todo el módulo:</p>
+<ol>
+<li><strong>winget</strong>: el gestor de paquetes de Windows, para instalar programas desde la terminal.</li>
+<li><strong>Terminal de Windows</strong>: una terminal moderna con pestañas desde la que trabajaremos.</li>
+<li><strong>WSL con Ubuntu 26.04 LTS</strong>: un Linux real dentro de Windows, donde escribiremos y ejecutaremos scripts de Bash.</li>
+<li><strong>Visual Studio Code</strong>: el editor de código.</li>
+<li><strong>Git y GitHub</strong>: para guardar el historial de nuestros scripts y subir el trabajo a la nube.</li>
+</ol>
+<p>Al terminar esta página tendrás una carpeta <code>nombrescript</code> con tu primer script <strong>hola mundo</strong>, vinculada a un repositorio de GitHub en el que irás subiendo el resto de tu trabajo.</p>
+<div class="admonition warning">
+<p class="admonition-title">Requisitos previos</p>
+<ul>
+<li>Windows 10 (versión 2004 o superior) o Windows 11, actualizado.</li>
+<li>Permisos de administrador en el equipo.</li>
+<li>La <strong>virtualización</strong> activada en la BIOS/UEFI (Intel VT-x o AMD-V). Sin ella WSL 2 no arranca.</li>
+</ul>
+</div>
+<h2 id="winget">📦 winget</h2>
+<p><strong><code>winget</code></strong> (<em>Windows Package Manager</em>) es el gestor de paquetes preinstalado en Windows, que evita tener que descargar e instalar software individualmente desde múltiples sitios web. Funciona igual que <code>apt</code> en Ubuntu: en lugar de buscar una web, descargar un instalador y pulsar <em>Siguiente</em> varias veces, se instala un programa con un único comando desde <strong>PowerShell</strong>.</p>
+<p><strong>Características</strong></p>
+<ul>
+<li><strong>Preinstalado</strong>: viene incluido en Windows 11 y en las versiones actuales de Windows 10 dentro del <strong>Instalador de aplicación</strong> (<em>App Installer</em>) de la Microsoft Store. No hay que instalar nada de terceros, a diferencia de <strong>Chocolatey</strong>.</li>
+<li><strong>Repositorio oficial</strong>: los programas se descargan de un catálogo mantenido por Microsoft y la comunidad (<code>winget</code>) y de la propia <strong>Microsoft Store</strong> (<code>msstore</code>). Cada paquete tiene un identificador único, por ejemplo <code>Microsoft.VisualStudioCode</code>.</li>
+<li><strong>Instalación desatendida</strong>: instala sin asistentes ni ventanas, lo que permite <strong>automatizar</strong> la preparación de un equipo con un script.</li>
+<li><strong>Gestión completa del ciclo de vida</strong>: busca, instala, actualiza y desinstala programas, incluidos muchos que no se instalaron con winget.</li>
+<li><strong>Actualización masiva</strong>: <code>winget upgrade --all</code> actualiza de golpe todos los programas que tengan versión nueva.</li>
+<li><strong>Exportar e importar</strong>: <code>winget export</code> guarda en un fichero JSON la lista de programas de un equipo y <code>winget import</code> la instala en otro, útil para replicar el mismo entorno en todos los PC del aula.</li>
+<li><strong>Seguridad</strong>: comprueba el <strong>hash</strong> de cada instalador antes de ejecutarlo, para asegurar que no ha sido modificado.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>winget --version</code></td>
+<td>Muestra la versión instalada</td>
+<td><code>winget --version</code></td>
+</tr>
+<tr>
+<td><code>winget search &lt;nombre&gt;</code></td>
+<td>Busca un programa en el catálogo</td>
+<td><code>winget search vscode</code></td>
+</tr>
+<tr>
+<td><code>winget show &lt;id&gt;</code></td>
+<td>Muestra la información de un paquete</td>
+<td><code>winget show Microsoft.WSL</code></td>
+</tr>
+<tr>
+<td><code>winget install &lt;id&gt;</code></td>
+<td>Instala un programa</td>
+<td><code>winget install Microsoft.WindowsTerminal</code></td>
+</tr>
+<tr>
+<td><code>winget list</code></td>
+<td>Lista los programas instalados</td>
+<td><code>winget list</code></td>
+</tr>
+<tr>
+<td><code>winget upgrade</code></td>
+<td>Muestra los programas con actualizaciones<br>Actualiza todos los programas</td>
+<td><code>winget upgrade</code><br><code>winget upgrade --all</code></td>
+</tr>
+<tr>
+<td><code>winget uninstall &lt;id&gt;</code></td>
+<td>Desinstala un programa</td>
+<td><code>winget uninstall Microsoft.VisualStudioCode</code></td>
+</tr>
+<tr>
+<td><code>winget export</code> / <code>import</code></td>
+<td>Exporta o importa la lista de programas</td>
+<td><code>winget export -o equipo.json</code><br><code>winget import -i equipo.json</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Podemos hacerlo más rápido desde terminal: abrimos el PowerShell en modo administrador y usamos el gestor de paquetes winget. Si no tienes winget instalado, sigue las <a href="https://learn.microsoft.com/es-es/windows/package-manager/winget/" target="_blank">Instrucciones de Microsoft</a> o asegúrate de tener una versión de Windows 10/11 actualizada.</p>
+</blockquote>
+<div class="admonition tip">
+<p class="admonition-title">Aceptar los acuerdos</p>
+<p>La primera vez que uses winget te pedirá aceptar los términos del origen <code>msstore</code>. Responde <code>Y</code> y pulsa <kbd>Enter</kbd>.</p>
+</div>
+<p><strong>¿Qué hacer si winget no instala un programa?</strong> En algunos casos, la instalación a través de winget puede no funcionar debido a que no encuentra la última versión disponible o el paquete no está actualizado. Si esto ocurre tendrás que descargarlo desde la web oficial del programa e instalarlo de forma manual.</p>
+<h2 id="windows-subsystem-for-linux">🐧 Windows Subsystem for Linux</h2>
+<p><strong>WSL (Windows Subsystem for Linux)</strong> es una característica de Windows que permite ejecutar un entorno Linux real (no una simulación) directamente sobre Windows, sin necesidad de una máquina virtual ni de arranque dual. Gracias a WSL es posible usar herramientas de línea de comandos de Linux, ejecutar scripts Bash y trabajar con aplicaciones Linux integradas en el flujo de trabajo de Windows.</p>
+<p>Con <strong>WSL2</strong> (la versión actual), no se trata de un simulador de comandos ni de una imitación de Linux. Por debajo corre un <strong>kernel Linux auténtico</strong>, integrado con Windows de forma muy eficiente. Cuando abres una terminal de Ubuntu en WSL, estás usando Linux real, no una versión "de mentira".</p>
+<p><strong>DESTACAR</strong></p>
+<ol>
+<li><strong>El software profesional serio vive en Linux</strong>
+Servidores web, bases de datos, contenedores, herramientas DevOps, entornos de programación en la nube... la inmensa mayoría de la infraestructura tecnológica actual corre sobre Linux. Si vais a trabajar en desarrollo, sistemas o redes, tarde o temprano usaréis Linux a diario.</li>
+<li><strong>Podéis practicar sin dejar Windows</strong>
+WSL elimina la excusa de "no tengo Linux en casa". El PC que ya tenéis (con Windows 10/11) sirve para practicar Linux de verdad, sin instalar nada exótico ni arriesgar el sistema.</li>
+<li><strong>Las herramientas modernas funcionan mejor en Linux</strong>
+Docker, Git, Python, Node.js, servidores web como Nginx o Apache... muchas de estas herramientas están pensadas originalmente para Linux y funcionan de forma más nativa, rápida y "de verdad" ahí que en Windows.</li>
+<li><strong>Es el puente perfecto para aprender sin miedo</strong>
+Antes de dar el salto a un servidor Linux real en producción, WSL permite equivocarse, romper cosas y volver a empezar sin ningún riesgo, todo dentro del mismo portátil con el que ya trabajáis cada día.</li>
+<li><strong>Es gratuito y viene integrado en Windows</strong>
+No hay que comprar licencias ni descargar imágenes de discos complicadas. Con un solo comando, tenéis un Linux funcional en minutos.</li>
+</ol>
+<details class="info">
+<summary>WSL</summary>
+<table>
+<thead>
+<tr>
+<th>Antes de WSL</th>
+<th>Con WSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Máquina virtual pesada y lenta</td>
+<td>Integración ligera y rápida con Windows</td>
+</tr>
+<tr>
+<td>Instalar Linux aparte (dual boot)</td>
+<td>Un solo comando, sin reiniciar</td>
+</tr>
+<tr>
+<td>Simulador de comandos</td>
+<td>Kernel Linux real</td>
+</tr>
+<tr>
+<td>Cambiar de sistema operativo</td>
+<td>Cambiar de ventana</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="activacion-y-puesta-en-marcha">Activación y puesta en marcha</h3>
+<p><strong>👉 Paso 1 — Activar características de Windows</strong></p>
+<ul>
+<li>Plataforma de máquina virtual</li>
+<li>Subsistema de Windows para Linux</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/03cont/con-03.png" data-desc-position="bottom"><img alt="Activación de características de Windows" src="../../assets/img/03cont/con-03.png"></a></p>
+<p><strong>👉 Paso 2 — Instalación de WSL + Ubuntu 26.04</strong></p>
+<p>La distribución que usaremos es <strong>Ubuntu 26.04 LTS</strong> (<em>Resolute Raccoon</em>), la versión con soporte extendido más reciente de Canonical. En WSL su nombre es <code>Ubuntu-26.04</code>. Abrir <strong>PowerShell</strong> como administrador y ejecutar:</p>
+<div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">WSL</span>    <span class="c"># Instalar WSL con winget</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-version</span>                   <span class="c"># Comprobar la instalación</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-online</span>             <span class="c"># Listar las distribuciones disponibles</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">26</span><span class="p">.</span><span class="n">04</span>   <span class="c"># Instalar Ubuntu 26.04</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Primera vez que arranque Ubuntu, el sistema solicitará, Usuario y contraseña para Administrador</p>
+<ul>
+<li><strong>Nombre de usuario</strong>: en minúsculas y sin espacios ni tildes (por ejemplo <code>alumno</code>).</li>
+<li><strong>Contraseña</strong>: al escribirla <strong>no se ve nada en pantalla</strong>, es normal. Apúntala, la necesitarás para <code>sudo</code>.</li>
+</ul>
+</div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/03cont/con-05.png" data-desc-position="bottom"><img alt="Activación de características de Windows" src="../../assets/img/03cont/con-05.png"></a></p>
+<div class="admonition warning">
+<p class="admonition-title">Si <code>Ubuntu-26.04</code> no aparece en la lista</p>
+<p>Si <code>wsl --list --online</code> no muestra <code>Ubuntu-26.04</code> o la instalación responde <em>Invalid distribution name</em>, ejecuta antes <code>wsl --update</code> y vuelve a probar. Como alternativa, puedes instalar <strong>Ubuntu</strong> desde la <strong>Microsoft Store</strong> o descargar la imagen <code>.wsl</code> desde <a href="https://ubuntu.com/download/wsl" target="_blank">ubuntu.com/download/wsl</a> y abrirla con doble clic.</p>
+</div>
+<p><strong>👉 Paso 3 — Terminal de Windows</strong></p>
+<p>La <strong>Terminal de Windows</strong> es una herramienta «todo en uno» disponible de forma gratuita en la Microsoft Store (en Windows 11 ya viene instalada). Una vez instalada, basta con buscarla en el menú Inicio para ejecutarla. También se puede instalar con winget:</p>
+<div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-id</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">WindowsTerminal</span> <span class="n">-e</span>
+</code></pre></div>
+<p>Su principal ventaja es que permite abrir múltiples pestañas con diferentes entornos (PowerShell, CMD, Ubuntu...) en una sola ventana, con personalización completa de colores y fuentes. Con la flecha <strong>⌄</strong> junto a las pestañas se abre una consola nueva de cualquier tipo, y desde <strong>Configuración</strong> se elige cuál se abre por defecto (nos interesa que sea Ubuntu).</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/03cont/con-04.png" data-desc-position="bottom"><img alt="terminal" src="../../assets/img/03cont/con-04.png"></a></p>
+<div class="admonition note">
+<p class="admonition-title">Una vez dentro de Ubuntu:  <code>sudo apt update &amp;&amp; sudo apt upgrade -y &amp;&amp; sudo apt autoremove</code></p>
+</div>
+<p>Comandos útiles de WSL desde PowerShell:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wsl -l -v</code></td>
+<td>Lista las distribuciones instaladas, su estado y su versión de WSL</td>
+</tr>
+<tr>
+<td><code>wsl -d Ubuntu-26.04</code></td>
+<td>Abre una distribución concreta</td>
+</tr>
+<tr>
+<td><code>wsl --set-default Ubuntu-26.04</code></td>
+<td>Establece la distribución por defecto</td>
+</tr>
+<tr>
+<td><code>wsl --update</code></td>
+<td>Actualiza WSL a la última versión</td>
+</tr>
+<tr>
+<td><code>wsl --shutdown</code></td>
+<td>Apaga todas las distribuciones (útil si algo se queda colgado)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conflictos">Conflictos</h3>
+<p><strong>WSL 2</strong> requiere que la característica de <strong>Hyper-V</strong> (el hipervisor nativo de Windows) esté activada obligatoriamente. En el pasado, cuando Hyper-V estaba activo, VirtualBox no podía utilizar su propio motor de virtualización de manera eficiente, lo que causaba que las máquinas virtuales de VirtualBox funcionaran con un rendimiento muy lento o directamente se cerraran con errores (como pantallas azules o fallos al iniciar).</p>
+<p><strong>Solución</strong>:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/03cont/con-08.png" data-desc-position="bottom"><img alt="terminal" src="../../assets/img/03cont/con-08.png"></a></p>
+<ul>
+<li>Si la consola te devuelve hypervisorlaunchtype <strong>Auto</strong>, significa que el hipervisor de Windows arranca automáticamente con el sistema (necesario para Docker Desktop, WSL 2 y máquinas virtuales de Hyper-V).</li>
+<li>Si te devuelve hypervisorlaunchtype <strong>Off</strong>, significa que está desactivado (lo que permite que programas como VirtualBox funcionen sin conflictos de virtualización a nivel de hardware, pero impedirá que Docker y WSL 2 funcionen).</li>
+</ul>
+<h2 id="visual-studio-code">📟 Visual Studio Code</h2>
+<p><strong>Visual Studio Code</strong> es un editor de código gratuito y multiplataforma (Windows, Linux, macOS) desarrollado por Microsoft. A diferencia de un IDE pesado como Visual Studio o IntelliJ, VSCode nace como un editor ligero que se convierte en un entorno de desarrollo completo mediante <strong>extensiones</strong>: la base del programa es la misma para todo el mundo, y cada perfil (desarrollador web, científico de datos, administrador de sistemas) lo adapta instalando el conjunto de extensiones que necesita.</p>
+<h3 id="primeros-pasos">Primeros pasos</h3>
+<ul>
+<li><strong>Windows</strong>: se descarga el instalador desde <a href="https://code.visualstudio.com/" target="_blank">code.visualstudio.com</a> o se instala con el gestor de paquetes <code class="yercod">winget install Microsoft.VisualStudioCode</code>.</li>
+<li><strong>Linux (Debian/Ubuntu)</strong>: <code class="yercod">sudo apt install code</code> tras añadir el repositorio oficial de Microsoft, o descargando el paquete <code>.deb</code> directamente.</li>
+<li><strong>macOS</strong>: descarga directa del <code>.zip</code> desde la web oficial, o <code>brew install --cask visual-studio-code</code> si se usa Homebrew.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Añadir VSCode al PATH</p>
+<p>Durante la instalación en Windows, marca la casilla <strong>"Add to PATH"</strong>. Esto permite abrir cualquier carpeta directamente desde una terminal con el comando <code>code .</code> (el punto significa "la carpeta actual"), en lugar de tener que abrir VSCode y luego navegar manualmente hasta el proyecto.</p>
+</div>
+<p>Al abrir VSCode por primera vez conviene familiarizarse con las zonas principales de la interfaz:</p>
+<ul>
+<li><strong>Barra de actividad</strong> (lateral izquierdo): iconos para cambiar entre el explorador de archivos, la búsqueda global, el control de código fuente (Git), depuración y extensiones.</li>
+<li><strong>Explorador</strong>: el árbol de carpetas y archivos del proyecto abierto.</li>
+<li><strong>Editor</strong>: la zona central, donde se edita el código; admite pestañas y divisiones en varias columnas.</li>
+<li><strong>Terminal integrada</strong>: una consola completa (Bash, PowerShell, cmd...) empotrada en la parte inferior del editor.</li>
+<li><strong>Panel de extensiones</strong>: el mercado (<em>marketplace</em>) desde el que se instalan complementos.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/vscode-01-layout.svg" data-desc-position="bottom"><img alt="Anatomía de la ventana de Visual Studio Code: barra de actividad, explorador, editor, terminal y extensiones" src="../../assets/img/05script/vscode-01-layout.svg"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/img/05script/vscode-01.png" data-desc-position="bottom"><img alt="Anatomía de la ventana de Visual Studio Code: barra de actividad, explorador, editor, terminal y extensiones" src="../assets/img/05script/vscode-01.png" width="1000"></a></p>
+<h3 id="extensiones">Extensiones</h3>
+<p>La potencia real de VSCode aparece al instalar extensiones orientadas al perfil de administración de sistemas. Se instalan desde el icono de piezas de puzzle de la barra de actividad, o con el comando <code class="yercod">code --install-extension &lt;id&gt;</code> desde la terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Extensión</th>
+<th>Autor</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WSL</strong> (Remote - WSL)</td>
+<td>Microsoft</td>
+<td>Conecta VS Code a la Ubuntu de WSL: editamos en Windows y ejecutamos en Linux. <strong>Imprescindible para esta página</strong></td>
+</tr>
+<tr>
+<td><strong>Remote - SSH</strong></td>
+<td>Microsoft</td>
+<td>Conectarse y editar archivos directamente en un servidor remoto por SSH, como si fuera una carpeta local</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td>Microsoft</td>
+<td>Autocompletado, linting, depuración y ejecución de scripts Python</td>
+</tr>
+<tr>
+<td><strong>PowerShell</strong></td>
+<td>Microsoft</td>
+<td>Resaltado de sintaxis, depuración y IntelliSense para scripts <code>.ps1</code></td>
+</tr>
+<tr>
+<td><strong>Docker</strong></td>
+<td>Microsoft</td>
+<td>Gestión de imágenes, contenedores y ficheros <code>Dockerfile</code>/<code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td><strong>YAML</strong></td>
+<td>Red Hat</td>
+<td>Validación y autocompletado para ficheros de configuración (Ansible, Kubernetes, mkdocs.yml)</td>
+</tr>
+<tr>
+<td><strong>Markdown All in One</strong></td>
+<td>Yu Zhang</td>
+<td>Vista previa, atajos y generación automática de índices para documentación en Markdown</td>
+</tr>
+<tr>
+<td><strong>Material Icon Theme</strong></td>
+<td>Philipp Kief</td>
+<td>Iconos distintivos por tipo de archivo, útil para localizar rápido en árboles de proyecto grandes</td>
+</tr>
+<tr>
+<td><strong>ShellCheck</strong></td>
+<td>Timon Wong</td>
+<td>Analiza scripts de Bash y avisa de errores y malas prácticas antes de ejecutarlos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="terminal-integrada">Terminal integrada</h3>
+<p>La terminal integrada de VSCode (<code>Ctrl+Ñ</code>) es tan importante como el editor: permite ejecutar scripts, comandos de Git o herramientas de línea de comandos sin salir de la ventana del editor.</p>
+<ul>
+<li>Se puede elegir el intérprete por defecto (Bash, PowerShell, WSL, Git Bash) desde el desplegable de la propia terminal o desde la paleta de comandos.</li>
+<li>Se pueden abrir <strong>varias terminales en paralelo</strong> (por ejemplo, una con Bash para lanzar el script y otra con <code>tail -f</code> para vigilar un log), organizadas en pestañas o divididas en paneles.</li>
+<li>El terminal hereda el directorio de trabajo del proyecto abierto, evitando tener que navegar con <code>cd</code> cada vez que se abre una ventana nueva.</li>
+</ul>
+<h3 id="proyectos-y-carpetas">Proyectos y carpetas</h3>
+<p>VSCode organiza el trabajo en torno a <strong>carpetas</strong>, no en torno a archivos sueltos ni a proyectos con configuración propietaria como otros IDEs:</p>
+<ul>
+<li><strong>Abrir una carpeta</strong>: <code>Archivo → Abrir carpeta...</code> o, desde la terminal, situarse en el directorio deseado y ejecutar <code class="yercod">code .</code>. Todo lo que haya dentro de esa carpeta —incluida una posible carpeta <code>.git</code>— pasa a formar parte del "espacio de trabajo".</li>
+<li><strong>Configuración por proyecto</strong>: la carpeta oculta <code>.vscode/</code> dentro de un proyecto permite guardar ajustes específicos (<code>settings.json</code>), tareas automatizadas (<code>tasks.json</code>) y configuraciones de depuración (<code>launch.json</code>) que solo aplican a ese proyecto, sin afectar a la configuración global del editor.</li>
+</ul>
+<h3 id="atajos-utiles">Atajos útiles</h3>
+<table>
+<thead>
+<tr>
+<th>Atajo (Windows/Linux)</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+P</code></td>
+<td>Buscador rápido de archivos por nombre</td>
+</tr>
+<tr>
+<td><code>Ctrl+Mayús+P</code></td>
+<td>Paleta de comandos (acceso a cualquier función del editor)</td>
+</tr>
+<tr>
+<td><code>Ctrl+ñ</code></td>
+<td>Mostrar u ocultar la terminal integrada</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code></td>
+<td>Mostrar u ocultar la barra lateral</td>
+</tr>
+<tr>
+<td><code>Ctrl+S</code></td>
+<td>Guardar el archivo</td>
+</tr>
+<tr>
+<td><code>Ctrl+/</code></td>
+<td>Comentar o descomentar la línea o selección actual</td>
+</tr>
+<tr>
+<td><code>Ctrl+Mayús+E</code></td>
+<td>Ir al explorador de archivos</td>
+</tr>
+<tr>
+<td><code>Ctrl+Mayús+G</code></td>
+<td>Ir al panel de control de código fuente (Git)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="primer-script-hola-mundo">👋 Primer script: hola mundo</h2>
+<p>Trabajar desde Ubuntu dentro de WSL permite utilizar herramientas Linux reales y ejecutar los scripts en un entorno similar a producción.</p>
+<ol>
+<li>
+<p>Abrir Ubuntu (WSL) en la <strong>Terminal de Windows</strong>, crear el directorio <strong>nombrescript</strong> (directorio de trabajo del módulo) y, una vez ubicados en él, abrir el Visual Studio Code en dicha ubicación. Esto abre el Visual Studio Code, lo conecta automáticamente con WSL y permite trabajar como si estuvieras en Linux real.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~
+mkdir<span class="w"> </span>nombrescript
+<span class="nb">cd</span><span class="w"> </span>nombrescript
+code<span class="w"> </span>.
+</code></pre></div>
+<blockquote>
+<p>La primera vez, <code>code .</code> instala automáticamente el componente <strong>VS Code Server</strong> en Ubuntu. En la esquina inferior izquierda debe aparecer <strong>WSL: Ubuntu-26.04</strong>, señal de que estás trabajando dentro de Linux.</p>
+</blockquote>
+</li>
+<li>
+<p>En el <strong>Explorador</strong> pulsa <em>Nuevo archivo</em>, llámalo <code>hola.sh</code>, escribe el script y guárdalo con <code>Ctrl+S</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># hola.sh - Mi primer script en Bash</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Hola mundo"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Soy </span><span class="k">$(</span>whoami<span class="k">)</span><span class="s2"> y hoy es </span><span class="k">$(</span>date<span class="w"> </span>+%d/%m/%Y<span class="k">)</span><span class="s2">"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Abre la terminal integrada (<code>Ctrl+Ñ</code>), dale permiso de ejecución y ejecútalo:</p>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>hola.sh
+./hola.sh
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Hola mundo
+Soy alumno y hoy es 08/12/2026
+</code></pre></div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">¿Qué es <code>#!/bin/bash</code>?</p>
+<p>La primera línea se llama <strong>shebang</strong> e indica al sistema qué intérprete debe ejecutar el script. El <code>chmod +x</code> lo marca como ejecutable y <code>./</code> le dice a Bash que lo busque en la carpeta actual.</p>
+</div>
+<h2 id="github">🐺 GITHUB</h2>
+<p>Plataforma de desarrollo colaborativo basada en la web que utiliza <strong>Git</strong> como sistema de control de versiones. Permite a los desarrolladores almacenar y gestionar proyectos de software, así como colaborar con otros usuarios. GitHub ofrece un entorno donde los usuarios pueden trabajar de manera conjunta en proyectos de código abierto y privado, facilitando la administración de versiones de código y el seguimiento de cambios realizados en el repositorio a lo largo del tiempo.</p>
+<p>Git es un sistema de <strong>control de versiones</strong> diseñado para rastrear y gestionar cambios en archivos y proyectos de manera eficiente. Todo archivo bajo control de Git pasa por <strong>tres áreas</strong> conceptuales:</p>
+<ol>
+<li><strong>Working directory</strong> (directorio de trabajo): los archivos tal y como están en el disco, con los cambios que aún no se han "marcado" para guardar.</li>
+<li><strong>Staging area</strong> (área de preparación o índice): un espacio intermedio donde se colocan, con <code class="yercod">git add</code>, los cambios que se quieren incluir en el próximo commit.</li>
+<li><strong>Repositorio local</strong>: el historial de commits ya confirmados, almacenado en la carpeta oculta <code>.git/</code>.</li>
+</ol>
+<blockquote>
+<p>A esto se añade un cuarto elemento, el <strong>repositorio remoto</strong> (GitHub o GitLab), que sincroniza el historial local con una copia compartida a la que puede acceder el resto del equipo.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/git-01-flujo.svg" data-desc-position="bottom"><img alt="Flujo de trabajo de Git: working directory, staging area, repositorio local y remoto" src="../../assets/img/05script/git-01-flujo.svg"></a></p>
+<hr>
+<p><strong>⇒ 01 GITHUB</strong></p>
+<p>Crear una cuenta en GitHub es un proceso sencillo que te permite acceder a la plataforma de control de versiones y almacenamiento de código en la nube. Para ello, basta con visitar <a href="https://github.com" target="_blank">https://github.com</a> y pulsar en "<strong>Sign up</strong>", donde deberás proporcionar un nombre de usuario único, un correo electrónico válido y una contraseña segura. Una vez completados estos datos, GitHub te guiará a través de la verificación de tu correo electrónico y la configuración inicial de tu perfil, incluyendo opciones como la visibilidad de tus repositorios y preferencias de notificación.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/git-05.png" data-desc-position="bottom"><img alt="Github" src="../../assets/img/05script/git-05.png"></a></p>
+<hr>
+<p><strong>⇒ 02 CONFIGURAR GIT</strong></p>
+<p>Ubuntu ya trae Git instalado. Comprobar la versión instalada con: <code class="yercod">git -v</code>. Después, antes del primer commit, Git necesita saber quién eres (esta información queda registrada en cada commit que hagas):</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Tu Nombre"</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"tu_correo@ejemplo.com"</span>
+
+<span class="c1"># Comprobar la configuración actual</span>
+git<span class="w"> </span>config<span class="w"> </span>--list
+</code></pre></div>
+<hr>
+<p><strong>⇒ 03 AUTENTIFICACIÓN SSH</strong></p>
+<p>La autenticación SSH con GitHub te permite establecer una conexión segura entre tu máquina local y GitHub sin necesidad de introducir tu usuario y contraseña en cada operación. Esto se logra mediante un par de claves criptográficas, una privada que se guarda en tu equipo y una pública que se asocia a tu cuenta de GitHub.</p>
+<ol>
+<li>Para comenzar, primero verifica si ya tienes un par de claves SSH existente ejecutando el comando <code class="yercod">ls -al ~/.ssh</code>. Si en la salida aparecen archivos como <code>id_ed25519</code> y <code>id_ed25519.pub</code> significa que ya tienes una clave generada y podrías reutilizarla. En caso contrario, debes generar un nuevo par de claves con <code class="yercod">ssh-keygen -t ed25519 -C "tuemail@example.com"</code>. Este comando crea una clave segura y la asocia a tu correo electrónico de GitHub.</li>
+<li>Una vez creada, es necesario añadir la clave privada al agente SSH para que se gestione automáticamente. Inicia el agente con <code class="yercod">eval "$(ssh-agent -s)"</code> y añade tu clave con <code class="yercod">ssh-add ~/.ssh/id_ed25519</code>. Después de esto, obtén el contenido de la clave pública usando <code class="yercod">cat ~/.ssh/id_ed25519.pub</code> y copia todo el texto que se muestre, que empezará por <code>ssh-ed25519</code>.</li>
+<li>El siguiente paso es registrar esta clave pública en GitHub. Para ello, inicia sesión, entra en <strong>Settings → SSH and GPG keys</strong>, pulsa en <strong>New SSH key</strong>, escribe un título descriptivo para identificar el dispositivo y pega la clave pública en el campo correspondiente. Guarda los cambios y la clave quedará vinculada a tu cuenta.</li>
+<li>Para verificar que la conexión funciona correctamente, utiliza <code class="yercod">ssh -T git@github.com</code>. Si todo está bien, recibirás un mensaje indicando que la autenticación fue exitosa.</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/git-06.jpg" data-desc-position="bottom"><img alt="Github" src="../../assets/img/05script/git-06.jpg"></a></p>
+<hr>
+<p><strong>⇒ 04 REPOSITORIO LOCAL Y PRIMER COMMIT</strong></p>
+<p>Dentro de la carpeta <code>nombrescript</code>, desde la terminal integrada de VS Code, convertimos la carpeta en un repositorio Git y guardamos el primer commit con el ciclo básico:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>init
+git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Añade script hola mundo"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code></td>
+<td>Inicializa un repositorio Git en el directorio actual. Crea la carpeta oculta <strong>.git</strong>, que contiene el historial de versiones.</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>Muestra el estado actual: archivos modificados, preparados (<em>staging</em>) o sin añadir.</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Añade todos los archivos modificados al área de preparación.</td>
+</tr>
+<tr>
+<td><code>git commit -m "mensaje"</code></td>
+<td>Guarda los cambios preparados en el historial con un mensaje descriptivo.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>⇒ 05 SINCRONIZAR REPOSITORIOS</strong></p>
+<p>Cuando ya tienes un repositorio local (<strong>con algún commit</strong>) y deseas subirlo a GitHub, primero es necesario crear un repositorio vacío en GitHub. Esto se hace desde la plataforma web pulsando en <strong>New repository</strong>, eligiendo como nombre <code>nombrescript</code> y asegurándote de <strong>no</strong> añadir archivos como README, <code>.gitignore</code> o licencia si ya existen en tu proyecto local, para evitar conflictos. Una vez creado el repositorio en GitHub, obtienes la URL del mismo (opción <strong>SSH</strong>), esta se utiliza para enlazar tu repositorio local con el remoto mediante el comando <code>git remote add origin &lt;URL-del-repositorio&gt;</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/git-07.jpg" data-desc-position="bottom"><img alt="Github" src="../../assets/img/05script/git-07.jpg"></a></p>
+<p>A partir de este momento, asegúrate de que tu rama principal se llama <code>main</code> con <code class="yercod">git branch -M main</code> y sube el contenido con <code class="yercod">git push -u origin main</code>. Es recomendable usar <code class="yercod">git push -u origin main</code> la primera vez para establecer la relación entre la rama local y la remota. Después de eso, podrás usar simplemente <code class="yercod">git push</code> para actualizar los cambios.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>git@github.com:tu-usuario/nombrescript.git
+git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </span>main
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/git-08.jpg" data-desc-position="bottom"><img alt="Github" src="../../assets/img/05script/git-08.jpg"></a></p>
+<p>Recarga la página del repositorio en GitHub: debe aparecer <code>hola.sh</code>.</p>
+<hr>
+<p><strong>⇒ 06 A PARTIR DE AHORA</strong></p>
+<p>Cada vez que termines un script o un ejercicio en <code>nombrescript</code>, súbelo a tu cuenta de GitHub con el mismo ciclo:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Describe brevemente el cambio"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Un buen <strong>mensaje de commit</strong> no describe <em>cómo</em> se ha programado, sino <strong>por qué</strong> era necesario el cambio</p>
+<ul>
+<li>Usa el <strong>modo imperativo</strong>: "Añade validación de entrada" en lugar de "Añadido" o "Añadiendo".</li>
+<li>Un commit debe representar <strong>un cambio lógico coherente</strong>: es preferible hacer varios commits pequeños que uno enorme y difícil de revisar.</li>
+<li>Evita mensajes genéricos como "cambios", "fix" o "wip".</li>
+</ul>
+</div>
+<p><strong>RESUMEN</strong></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/img/05script/git-09.jpg" data-desc-position="bottom"><img alt="Github" src="../../assets/img/05script/git-09.jpg"></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/nav-toggle.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

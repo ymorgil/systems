@@ -1,0 +1,197 @@
+.md-grid {
+  max-width: 100%;
+}
+
+/*--------------------------------------------------------------------------------------------------------------------
+TÍTULOS H1 (#): centrados, más gruesos y en el morado del tema, con una línea degradada debajo
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset h1 {
+  color: #4527a0;                       /* Deep purple 800: más destacado que el texto */
+  font-weight: 800 !important;
+  letter-spacing: .01em;
+  text-align: center;
+  margin-bottom: 1.2em;
+}
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 5em;
+  height: 4px;
+  margin: .45em auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #7e57c2 0%, #3f51b5 50%, #26a69a 100%);
+}
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: #b39ddb;
+}
+[data-md-color-scheme="slate"] .md-typeset h1::after {
+  background: linear-gradient(90deg, #9575cd 0%, #7986cb 50%, #4db6ac 100%);
+}
+
+/*--------------------------------------------------------------------------------------------------------------------
+TÍTULOS H2 (##): banda con borde izquierdo y degradado suave
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset h2 {
+  color: #3f4a7a;
+  font-weight: 700 !important;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  border-bottom: none;
+  border-left: 5px solid #9fa8da;
+  border-radius: 0 12px 12px 0;
+  padding: .45em .9em;
+  margin-top: 2.2em;
+  background: linear-gradient(90deg, #f1f3fb 0%, #f3fafb 60%, transparent 100%);
+  box-shadow: none;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  color: #c5cae9;
+  border-left-color: #7986cb;
+  background: linear-gradient(90deg, rgba(57,73,171,.35) 0%, rgba(0,151,167,.15) 60%, transparent 100%);
+}
+
+/*--------------------------------------------------------------------------------------------------------------------
+TÍTULOS H3 (###): color base del tema, negrita y pequeña marca lateral
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset h3 {
+  color: #5e35b1;                       /* Deep purple 600: color primario del tema */
+  font-weight: 700 !important;
+  margin-top: 1.8em;
+  padding-left: .6em;
+  border-left: 3px solid #b39ddb;
+  line-height: 1.3;
+}
+[data-md-color-scheme="slate"] .md-typeset h3 {
+  color: #80cbc4;                       /* Teal claro: primario del modo oscuro */
+  border-left-color: #4db6ac;
+}
+
+/*Justificación del texto de las listas y los párrafos*/
+.md-typeset p {
+  text-align: justify;
+}
+
+.md-typeset ul li,
+.md-typeset ol li {
+  text-align: justify;
+}
+
+/*Centrar imágenes*/
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+/*Centrar Tablas*/
+.md-typeset__table {
+  width: fit-content !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: block !important;
+}
+
+.md-typeset__table table {
+  display: table !important;
+  width: auto !important;
+}
+
+/* ============================================
+   BLOQUES DE CÓDIGO (```bash, ```python, etc.)
+   ============================================ */
+
+/* Bloque de código general */
+.md-typeset pre {
+  background-color: #eee;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  border-left: 5px solid #00adef;
+  box-shadow: 0 4px 12px #000;
+  margin: 1.2rem 0;
+}
+
+/* El texto dentro del bloque */
+.md-typeset pre code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 0.70rem;
+  line-height: 1.5;
+  color: #000;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+/* ============================================
+   COMENTARIOS EN BLOQUES DE CÓDIGO
+   ============================================ */
+.md-typeset pre code .c,   /* Comment */
+.md-typeset pre code .c1,  /* Comment.Single */
+.md-typeset pre code .cm,  /* Comment.Multiline */
+.md-typeset pre code .cs,  /* Comment.Special */
+.md-typeset pre code .cp,  /* Comment.Preproc */
+.md-typeset pre code .ch { /* Comment.Hashbang */
+  color: #2e9c32fd; /* Verde típico */
+  font-style: bold; /* Opcional, estilo clásico */
+}
+
+/* ============================================
+   MENÚ NAVEGACIÓN (NAV)
+   ============================================ */
+
+.nav-toggle-btn {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--md-primary-bg-color);
+  padding: 0 .4rem;
+}
+
+.nav-toggle-btn.is-expanded {
+  transform: rotate(180deg);
+}
+
+/*--------------------------------------------------------------------------------------------------------------------
+Importa la fuente si quieres usar Roboto Mono 
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset code.yercod {
+  font-family: 'JetBrains Mono', monospace;
+  background-color: #383838;
+  color: #00e676;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/*--------------------------------------------------------------------------------------------------------------------
+Clase específica para negrita en Arial Negra y Mayúsculas
+--------------------------------------------------------------------------------------------------------------------*/
+.md-typeset strong.yerbold {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 900;           /* Hace la fuente más gruesa / negra */
+  text-transform: uppercase;  /* Convierte todo el texto a mayúsculas */
+  color: #00e676;
+  background-color: #383838;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+/* Tabla de la página "Repositorio de BIU": ocupa el 100 % del ancho */
+.md-typeset__table:has(> table.biu-repo) {
+  width: 100% !important;
+}
+.md-typeset table.biu-repo {
+  width: 100% !important;
+}
+.md-typeset table.biu-repo {
+  font-size: .64rem;
+  border: 1px solid var(--md-typeset-table-color);
+  border-radius: .1rem;
+  border-collapse: collapse;
+}
+.md-typeset table.biu-repo th,
+.md-typeset table.biu-repo td {
+  text-align: left;
+  border-top: 1px solid var(--md-typeset-table-color);
+}
+.md-typeset table.biu-repo th {
+  font-weight: 700;
+}
