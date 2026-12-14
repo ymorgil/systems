@@ -19,6 +19,9 @@ UTS = {
     "ut04": ("Monitorización", "#e2f3e4"),           # verde
     "ut05": ("Business Intelligence", "#fdf6d3"),    # amarillo
 }
+# UT que todavía no se publican: salen como "Todavía no hay materiales".
+# Para publicar una, quítala de aquí.
+OCULTAS = {"ut03", "ut04"}
 COLAB = "https://colab.research.google.com/github/ymorgil/systems/blob/gh-pages/12biu"
 DOCS = Path(__file__).resolve().parent.parent / "docs" / "12biu"
 # La página se sirve en 12biu/repositorio/, así que los archivos están en ../utXX/
@@ -58,7 +61,7 @@ def main() -> None:
             shutil.rmtree(destino)
         destino.mkdir(parents=True)
         carpeta = origen / ut if origen else None
-        if carpeta and carpeta.is_dir():
+        if carpeta and carpeta.is_dir() and ut not in OCULTAS:
             shutil.copytree(carpeta, destino, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns(".gitkeep", "soluciones"))
         filas = filas_ut(ut, destino)
