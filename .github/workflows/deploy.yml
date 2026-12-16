@@ -25,6 +25,8 @@ jobs:
          PASS_ADD: ${{ secrets.PASS_ADD }}
          PASS_BIU: ${{ secrets.PASS_BIU }}
          PASS_DJK: ${{ secrets.PASS_DJK }}
+         # Entre comillas: la clave de SEB es solo numérica y !ENV la leería como número
+         PASS_SEB: '"${{ secrets.PASS_SEB }}"'
          PRIVADO_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
       steps:
          - uses: actions/checkout@v4
@@ -37,7 +39,9 @@ jobs:
               repository: ymorgil/privado
               token: ${{ secrets.PRIVADO_TOKEN }}
               path: _privado
-              sparse-checkout: biu
+              sparse-checkout: |
+                 biu
+                 seb
 
          - uses: actions/setup-python@v5
            with:
@@ -45,9 +49,10 @@ jobs:
 
          # Copia biu/utXX (sin soluciones) -> docs/12biu/utXX y crea el índice de cada UT
          # (las soluciones no se copian)
-         - name: Copiar apuntes a docs/12biu
+         - name: Copiar apuntes a docs/12biu y la sección SEB a docs/01curso/seb
            run: |
               python scripts/sync_biu.py _privado/biu
+              python scripts/sync_seb.py _privado/seb
               rm -rf _privado
          - run: pip install mkdocs mkdocs-material mkdocs-glightbox mkdocs-encryptcontent-plugin
          - run: mkdocs gh-deploy --force
