@@ -4,7 +4,7 @@ de la carpeta de aula.
 Uso:  python scripts/sync_seb.py <ruta a la carpeta seb del repo privado>
 
 - seb/paginas/*  -> docs/01curso/seb/   (páginas protegidas con contraseña: level seb)
-- seb/aula/      -> aula.tar.gz incrustado en 02-carpeta-aula.md como enlace data:
+- seb/aula/      -> aula.tar.gz incrustado (donde ponga {{ DESCARGA_AULA }}) como enlace data:
   Así el archivo queda DENTRO de la página cifrada y no se publica como fichero suelto.
   No se incluyen la solución ni carpetas o ficheros generados en el aula.
 Lo usan la Action de despliegue y previsualizar.bat. docs/01curso/seb está en .gitignore.
@@ -59,9 +59,10 @@ def main() -> None:
         f'href="data:application/gzip;base64,{b64}">⬇️ Descargar aula.tar.gz</a> '
         f"<small>({len(paquete) / 1024:.0f} KB)</small>"
     )
-    pagina = DOCS / "02-carpeta-aula.md"
-    texto = pagina.read_text(encoding="utf-8")
-    pagina.write_text(texto.replace(MARCA, boton), encoding="utf-8")
+    for pagina in DOCS.glob("*.md"):        # la marca puede estar en cualquier página
+        texto = pagina.read_text(encoding="utf-8")
+        if MARCA in texto:
+            pagina.write_text(texto.replace(MARCA, boton), encoding="utf-8")
     # Copia CIFRADA para descargar con wget desde Ubuntu (misma clave que la página).
     # Descifrar: openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass pass:CLAVE -in aula.tar.gz.enc | tar -xz
     clave = os.environ.get("PASS_SEB", "").strip()
