@@ -25,8 +25,7 @@ jobs:
          PASS_ADD: ${{ secrets.PASS_ADD }}
          PASS_BIU: ${{ secrets.PASS_BIU }}
          PASS_DJK: ${{ secrets.PASS_DJK }}
-         # Entre comillas: la clave de SEB es solo numérica y !ENV la leería como número
-         PASS_SEB: '"${{ secrets.PASS_SEB }}"'
+         PASS_SEB: ${{ secrets.PASS_SEB }}
          PRIVADO_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
       steps:
          - uses: actions/checkout@v4
@@ -55,4 +54,8 @@ jobs:
               python scripts/sync_seb.py _privado/seb
               rm -rf _privado
          - run: pip install mkdocs mkdocs-material mkdocs-glightbox mkdocs-encryptcontent-plugin
+         # La clave de SEB es solo numérica: !ENV la leería como número y rompe el cifrado.
+         # Se escribe como texto entre comillas en mkdocs.yml (solo en la copia de la Action).
+         - name: Clave de SEB como texto
+           run: sed -i "s|seb: !ENV PASS_SEB|seb: \"$PASS_SEB\"|" mkdocs.yml
          - run: mkdocs gh-deploy --force
