@@ -57,5 +57,6 @@ jobs:
          # La clave de SEB es solo numérica: !ENV la leería como número y rompe el cifrado.
          # Se escribe como texto entre comillas en mkdocs.yml (solo en la copia de la Action).
          - name: Clave de SEB como texto
-           run: sed -i "s|seb: !ENV PASS_SEB|seb: \"$PASS_SEB\"|" mkdocs.yml
+           run: |
+              sed -i "s|seb: !ENV PASS_SEB|seb: \"$PASS_SEB\"|" mkdocs.yml
          - run: mkdocs gh-deploy --force
