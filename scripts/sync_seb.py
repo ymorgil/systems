@@ -11,7 +11,9 @@ Lo usan la Action de despliegue y previsualizar.bat. docs/01curso/seb está en .
 """
 import base64
 import io
+import os
 import shutil
+import subprocess
 import sys
 import tarfile
 import time
@@ -60,6 +62,15 @@ def main() -> None:
     pagina = DOCS / "02-carpeta-aula.md"
     texto = pagina.read_text(encoding="utf-8")
     pagina.write_text(texto.replace(MARCA, boton), encoding="utf-8")
+    # Copia CIFRADA para descargar con wget desde Ubuntu (misma clave que la página).
+    # Descifrar: openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -pass pass:CLAVE -in aula.tar.gz.enc | tar -xz
+    clave = os.environ.get("PASS_SEB", "").strip()
+    if clave and shutil.which("openssl"):
+        subprocess.run(
+            ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "100000", "-salt",
+             "-pass", "env:PASS_SEB", "-out", str(DOCS / "aula.tar.gz.enc")],
+            input=paquete, check=True, env={**os.environ, "PASS_SEB": clave})
+        print("SEB: aula.tar.gz.enc cifrado para wget")
     print(f"SEB: {len(list(DOCS.glob('*.md')))} páginas, aula.tar.gz de {len(paquete)} bytes")
 
 
