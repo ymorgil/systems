@@ -4,8 +4,9 @@ de la carpeta de aula.
 Uso:  python scripts/sync_seb.py <ruta a la carpeta seb del repo privado>
 
 - seb/paginas/*  -> docs/01curso/seb/   (páginas protegidas con contraseña: level seb)
-- seb/aula/      -> aula.tar.gz incrustado (donde ponga {{ DESCARGA_AULA }}) como enlace data:
-- seb/aula2/     -> lo mismo para el simulacro 2 (aula2.tar.gz, {{ DESCARGA_AULA2 }})
+- seb/simulacro01/ -> simulacro01.tar.gz incrustado (donde ponga {{ DESCARGA_SIMULACRO01 }}) como enlace data:
+- seb/simulacro02/ -> lo mismo para el simulacro 2 (simulacro02.tar.gz, {{ DESCARGA_SIMULACRO02 }})
+  y, para wget, simulacro01.tar.gz.enc y simulacro02.tar.gz.enc cifrados con PASS_SEB
   Así el archivo queda DENTRO de la página cifrada y no se publica como fichero suelto.
   No se incluyen la solución ni carpetas o ficheros generados en el aula.
 Lo usan la Action de despliegue y previsualizar.bat. docs/01curso/seb está en .gitignore.
@@ -24,7 +25,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs" / "01curso" / "seb"
 EXCLUIR = {"solucion", "entregas", "registros", "recogidas", "docker-compose.yml",
            "nginx.conf", "credenciales.txt", "usuarios.csv", "simulacro.seb", "index.html"}
 TEXTO = {".sh", ".bats", ".bash", ".md", ".csv", ".txt", ".html", "", ".yml", ".conf"}
-AULAS = {"aula": "{{ DESCARGA_AULA }}", "aula2": "{{ DESCARGA_AULA2 }}"}
+AULAS = {"simulacro01": "{{ DESCARGA_SIMULACRO01 }}", "simulacro02": "{{ DESCARGA_SIMULACRO02 }}"}
 EJECUTABLES = {".sh", ".bats"}
 
 
