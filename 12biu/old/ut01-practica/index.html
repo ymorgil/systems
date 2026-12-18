@@ -1,0 +1,3400 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://ymorgil.github.io/systems/12biu/old/ut01-practica/">
+      
+      
+        <link rel="prev" href="../ut01-temario/">
+      
+      
+        <link rel="next" href="../ut01-rubrica/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>[Protected] UT01 Práctica - Repositorio de Yeray Moreno</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+      <link rel="stylesheet" href="../../../assets/css/cards.css">
+    
+      <link rel="stylesheet" href="../../../assets/css/seccion.css">
+    
+      <link rel="stylesheet" href="../../../assets/css/practica.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#supuesto-practico-ut01-construccion-de-un-pequeno-data-lake-en-la-nube" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Repositorio de Yeray Moreno" class="md-header__button md-logo" aria-label="Repositorio de Yeray Moreno" data-md-component="logo">
+      
+  <img src="../../../assets/favicon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Repositorio de Yeray Moreno
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              [Protected] UT01 Práctica
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo" aria-label="Modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="green" aria-label="Modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Repositorio de Yeray Moreno" class="md-nav__button md-logo" aria-label="Repositorio de Yeray Moreno" data-md-component="logo">
+      
+  <img src="../../../assets/favicon.svg" alt="logo">
+
+    </a>
+    Repositorio de Yeray Moreno
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curso 26/27
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Curso 26/27
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/01Pautas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pautas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/02maquinasbase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Máquinas base
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/03Veyon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veyon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4">
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SEB
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SEB
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/seb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Introducción
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procedimiento
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Procedimiento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/seb/01-profesor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] 1. Profesor
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/seb/02-alumnado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] 2. Alumnado
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/seb/03-examen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] 3. Examen
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01curso/seb/04-limpieza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] 4. Limpieza
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02virtual/01introducci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02virtual/02vmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02virtual/03proxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contenedores
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contenedores
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03contenedores/01docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03contenedores/02docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker práctico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03contenedores/03kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cloud
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04cloud/01introcloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04cloud/02aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04cloud/ec2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EC2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05scripting/01entorno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entorno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05scripting/01vscode-git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode y Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05scripting/02bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05scripting/05powershell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PowerShell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05scripting/06powershell-dominios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Powershell-dominios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05scripting/100-ejercicios-bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitorización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitorización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../06monitor/nagios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nagios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../06monitor/zabbix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zabbix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../06monitor/prometheus-grafana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus y Grafana
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../06monitor/elastic-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Elastic Stack (ELK)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automatización
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Automatización
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07automa/ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07automa/vagrant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vagrant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07automa/terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligencia Artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligencia Artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../08ia/impacto-ia-sistemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impacto de la IA en sistemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../08ia/entrenar-llm-local/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrenar LLM local
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10">
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../11add/00-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Introducción
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../11add/ut01-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../11add/ut02-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] UT02 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../11add/ut03-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] UT03 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../11add/ut04-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] UT04 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIU
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BIU
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../repositorio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repositorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_11_3" id="__nav_11_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    old
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    old
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#diseno-e-ingesta-del-dato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diseño e ingesta del dato
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diseño e ingesta del dato">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-formacion-de-equipos-y-eleccion-de-rol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Formación de equipos y elección de rol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-busqueda-y-seleccion-del-conjunto-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Búsqueda y selección del conjunto de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-preparacion-del-entorno-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Preparación del entorno de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ingesta-del-dato-en-bruto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ingesta del dato en bruto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#almacenamiento-y-procesamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Almacenamiento y procesamiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Almacenamiento y procesamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#5-justificacion-teorica-del-formato-de-almacenamiento-elegido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Justificación teórica del formato de almacenamiento elegido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-transformacion-y-conversion-de-formato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Transformación y conversión de formato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-catalogacion-y-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Catalogación y consulta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presentacion-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presentación de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Presentación de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8-documentacion-del-proceso-mediante-capturas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Documentación del proceso mediante capturas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-analisis-de-resultados-y-comparacion-cuantitativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Análisis de resultados y comparación cuantitativa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-entrega-final-e-informe-para-el-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Entrega final e informe para el cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT03 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT04 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05-temario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT05 Temario
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT05 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT05 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../99-recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Recursos
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12">
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DJK
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DJK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../13djk/00-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../13djk/ut01-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../13djk/ut01-rubrica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT01 Rúbrica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../13djk/ut02-practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Práctica
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../13djk/ut02-gafa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT02 Gafas Meta Quest 2
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#diseno-e-ingesta-del-dato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diseño e ingesta del dato
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diseño e ingesta del dato">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-formacion-de-equipos-y-eleccion-de-rol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Formación de equipos y elección de rol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-busqueda-y-seleccion-del-conjunto-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Búsqueda y selección del conjunto de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-preparacion-del-entorno-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Preparación del entorno de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ingesta-del-dato-en-bruto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ingesta del dato en bruto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#almacenamiento-y-procesamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Almacenamiento y procesamiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Almacenamiento y procesamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#5-justificacion-teorica-del-formato-de-almacenamiento-elegido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Justificación teórica del formato de almacenamiento elegido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-transformacion-y-conversion-de-formato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Transformación y conversión de formato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-catalogacion-y-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Catalogación y consulta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presentacion-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presentación de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Presentación de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8-documentacion-del-proceso-mediante-capturas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Documentación del proceso mediante capturas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-analisis-de-resultados-y-comparacion-cuantitativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Análisis de resultados y comparación cuantitativa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-entrega-final-e-informe-para-el-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Entrega final e informe para el cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div id="mkdocs-encrypted-content" style="display:none">dTD9+FW/RphMUnF+XkxsxA==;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</div>
+<div id="mkdocs-decrypted-content" style="display:none">
+    <form id="mkdocs-decrypt-form" class="md-content__inner md-typeset">
+        <h1>This content is protected with AES encryption. </h1>
+        <p>Contact your administrator for access to this page.</p>
+        <input class="md-input" type="password" id="mkdocs-content-password" placeholder="Password">
+        
+        <p id="mkdocs-decrypt-msg"></p>
+    </form>
+</div>
+
+<script type="text/javascript">
+var encryptcontent_id = "encryptcontent_2";
+var encryptcontent_path = "systems/12biu/old/ut01-practica/";
+var decryption_failure_message = "Invalid password.";
+var encryptcontent_keystore = ["Af8K6sR6/OgLRYlX/fm3DA==;QY1WklwGkBux23xkSpY0+VRWgXR6k8xXQTZnoi3sGuM95BurEJTL2aEmit6gKDa7uS5ofhlpVmHMPVSB0+PpK+hN2JUptZZIE1EXqSZfn6zeyRJQZf5XF72W86K1eto5;60EqnRG9hD03Qh0BmoVBMg=="];
+var encryptcontent_obfuscate = 0;
+
+const encryptcontent_event = new Event("encryptcontent_event");
+var encryptcontent_done = false;
+</script>
+<script type="module">
+if (!window.hasOwnProperty("init_decryptor")) {
+    import("../../../assets/javascripts/decrypt-contents.js");
+} else {
+    init_decryptor();
+}
+</script>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/nav-toggle.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
