@@ -1,6 +1,6 @@
 """Clave de la sección SEB (level seb) como TEXTO.
 
-La clave de SEB es solo numérica (8841) y el !ENV de mkdocs.yml la convertiría en número,
+La clave de SEB es solo numérica y el !ENV de mkdocs.yml la convertiría en número,
 lo que rompe el cifrado. Este hook se ejecuta antes que encryptcontent y la pone como texto
 a partir de la variable de entorno PASS_SEB. Si no está definida (vista previa en local),
 usa "local".
