@@ -1,20 +1,5 @@
 # 📘 Apuntes ADD { .apuntes-add }
-Esta página reúne los apuntes de scripting del módulo **ADD**. Primero montamos en nuestro equipo Windows un **entorno de trabajo** completo, después aprendemos a programar en Bash y, al final, guardamos el trabajo en GitHub:
-
-1. **winget**: el gestor de paquetes de Windows, para instalar programas desde la terminal.
-2. **Terminal de Windows**: una terminal moderna con pestañas desde la que trabajaremos.
-3. **WSL con Ubuntu 26.04 LTS**: un Linux real dentro de Windows, donde escribiremos y ejecutaremos scripts de Bash.
-4. **Visual Studio Code**: el editor de código.
-5. **Scripting en Bash**: comandos, variables, estructuras de control y funciones.
-6. **Git y GitHub**: para guardar el historial de nuestros scripts y subir el trabajo a la nube.
-7. **Markdown**: para documentar los scripts y escribir el `README` de cada repositorio.
-
-Al terminar esta página tendrás una carpeta `nombrescript` con tu primer script **hola mundo**, vinculada a un repositorio de GitHub en el que irás subiendo el resto de tu trabajo.
-
-!!! warning "Requisitos previos"
-    - Windows 10 (versión 2004 o superior) o Windows 11, actualizado.
-    - Permisos de administrador en el equipo.
-    - La **virtualización** activada en la BIOS/UEFI (Intel VT-x o AMD-V). Sin ella WSL 2 no arranca.
+Apuntes de la **unidad de trabajo 7 (UT07)** del módulo ADD, dedicada al scripting en **Bash**.
 
 ## 📦 winget
 **`winget`** (*Windows Package Manager*) es el gestor de paquetes preinstalado en Windows, que evita tener que descargar e instalar software individualmente desde múltiples sitios web. Funciona igual que `apt` en Ubuntu: en lugar de buscar una web, descargar un instalador y pulsar *Siguiente* varias veces, se instala un programa con un único comando desde **PowerShell**.
@@ -23,29 +8,25 @@ Al terminar esta página tendrás una carpeta `nombrescript` con tu primer scrip
 
 - **Preinstalado**: viene incluido en Windows 11 y en las versiones actuales de Windows 10 dentro del **Instalador de aplicación** (*App Installer*) de la Microsoft Store. No hay que instalar nada de terceros, a diferencia de **Chocolatey**.
 - **Repositorio oficial**: los programas se descargan de un catálogo mantenido por Microsoft y la comunidad (`winget`) y de la propia **Microsoft Store** (`msstore`). Cada paquete tiene un identificador único, por ejemplo `Microsoft.VisualStudioCode`.
-- **Instalación desatendida**: instala sin asistentes ni ventanas, lo que permite **automatizar** la preparación de un equipo con un script.
-- **Gestión completa del ciclo de vida**: busca, instala, actualiza y desinstala programas, incluidos muchos que no se instalaron con winget.
-- **Actualización masiva**: `winget upgrade --all` actualiza de golpe todos los programas que tengan versión nueva.
-- **Exportar e importar**: `winget export` guarda en un fichero JSON la lista de programas de un equipo y `winget import` la instala en otro, útil para replicar el mismo entorno en todos los PC del aula.
-- **Seguridad**: comprueba el **hash** de cada instalador antes de ejecutarlo, para asegurar que no ha sido modificado.
 
-| Comando | Descripción | Ejemplo |
-|---|---|---|
-| `winget --version` | Muestra la versión instalada | `winget --version` |
-| `winget search <nombre>` | Busca un programa en el catálogo | `winget search vscode` |
-| `winget show <id>` | Muestra la información de un paquete | `winget show Microsoft.WSL` |
-| `winget install <id>` | Instala un programa | `winget install Microsoft.WindowsTerminal` |
-| `winget list` | Lista los programas instalados | `winget list` |
-| `winget upgrade` | Muestra los programas con actualizaciones<br>Actualiza todos los programas | `winget upgrade`<br>`winget upgrade --all` |
-| `winget uninstall <id>` | Desinstala un programa | `winget uninstall Microsoft.VisualStudioCode` |
-| `winget export` / `import` | Exporta o importa la lista de programas | `winget export -o equipo.json`<br>`winget import -i equipo.json` |
+| Comando | Qué hace |
+|---|---|
+| `winget --version` | Muestra la versión instalada |
+| `winget search vscode` | Busca un programa en el catálogo |
+| `winget show Microsoft.WSL` | Muestra la información de un paquete |
+| `winget install Microsoft.WindowsTerminal` | Instala un programa |
+| `winget list` | Lista los programas instalados |
+| `winget upgrade` | Muestra los programas con actualizaciones |
+| `winget upgrade --all` | Actualiza todos los programas |
+| `winget uninstall Microsoft.VisualStudioCode` | Desinstala un programa |
+| `winget export -o equipo.json` | Guarda en un fichero la lista de programas |
+| `winget import -i equipo.json` | Instala los programas de esa lista |
 
-> Podemos hacerlo más rápido desde terminal: abrimos el PowerShell en modo administrador y usamos el gestor de paquetes winget. Si no tienes winget instalado, sigue las [Instrucciones de Microsoft](https://learn.microsoft.com/es-es/windows/package-manager/winget/){target="_blank"} o asegúrate de tener una versión de Windows 10/11 actualizada.
+!!! tip "Instalar desde la terminal"
+    Podemos hacerlo más rápido desde terminal: abrimos el PowerShell en modo administrador y usamos el gestor de paquetes winget. Si no tienes winget instalado, sigue las [Instrucciones de Microsoft](https://learn.microsoft.com/es-es/windows/package-manager/winget/){target="_blank"} o asegúrate de tener una versión de Windows 10/11 actualizada.
 
-!!! tip "Aceptar los acuerdos"
-    La primera vez que uses winget te pedirá aceptar los términos del origen `msstore`. Responde `Y` y pulsa <kbd>Enter</kbd>.
-
-**¿Qué hacer si winget no instala un programa?** En algunos casos, la instalación a través de winget puede no funcionar debido a que no encuentra la última versión disponible o el paquete no está actualizado. Si esto ocurre tendrás que descargarlo desde la web oficial del programa e instalarlo de forma manual.
+!!! warning "Si winget no instala un programa"
+    En algunos casos, la instalación a través de winget puede no funcionar debido a que no encuentra la última versión disponible o el paquete no está actualizado. Si esto ocurre tendrás que descargarlo desde la web oficial del programa e instalarlo de forma manual.
 
 ## 🐧 WSL
 **WSL (Windows Subsystem for Linux)** es una característica de Windows que permite ejecutar un entorno Linux real (no una simulación) directamente sobre Windows, sin necesidad de una máquina virtual ni de arranque dual. Gracias a WSL es posible usar herramientas de línea de comandos de Linux, ejecutar scripts Bash y trabajar con aplicaciones Linux integradas en el flujo de trabajo de Windows.
@@ -65,15 +46,11 @@ Antes de dar el salto a un servidor Linux real en producción, WSL permite equiv
 5. **Es gratuito y viene integrado en Windows**
 No hay que comprar licencias ni descargar imágenes de discos complicadas. Con un solo comando, tenéis un Linux funcional en minutos.
 
-??? info "WSL"
-    | Antes de WSL | Con WSL |
-    |---|---|
-    | Máquina virtual pesada y lenta | Integración ligera y rápida con Windows |
-    | Instalar Linux aparte (dual boot) | Un solo comando, sin reiniciar |
-    | Simulador de comandos | Kernel Linux real |
-    | Cambiar de sistema operativo | Cambiar de ventana |
+!!! warning "Requisitos previos"
+    - Windows 10 (versión 2004 o superior) o Windows 11, actualizado.
+    - Permisos de administrador en el equipo.
+    - La **virtualización** activada en la BIOS/UEFI (Intel VT-x o AMD-V). Sin ella WSL 2 no arranca.
 
-### Activación
 **👉 Paso 1 — Activar características de Windows**
 
 - Plataforma de máquina virtual
@@ -85,7 +62,7 @@ No hay que comprar licencias ni descargar imágenes de discos complicadas. Con u
 
 La distribución que usaremos es **Ubuntu 26.04 LTS** (*Resolute Raccoon*), la versión con soporte extendido más reciente de Canonical. En WSL su nombre es `Ubuntu-26.04`. Abrir **PowerShell** como administrador y ejecutar:
 
-```powershell
+```powershell title="Windows PowerShell"
 winget install Microsoft.WSL    # Instalar WSL con winget
 wsl --version                   # Comprobar la instalación
 wsl --list --online             # Listar las distribuciones disponibles
@@ -99,13 +76,13 @@ wsl --install -d Ubuntu-26.04   # Instalar Ubuntu 26.04
 ![Activación de características de Windows](../assets/img/03cont/con-05.png)
 
 !!! warning "Si `Ubuntu-26.04` no aparece en la lista"
-    Si `wsl --list --online` no muestra `Ubuntu-26.04` o la instalación responde *Invalid distribution name*, ejecuta antes `wsl --update` y vuelve a probar. Como alternativa, puedes instalar **Ubuntu** desde la **Microsoft Store** o descargar la imagen `.wsl` desde [ubuntu.com/download/wsl](https://ubuntu.com/download/wsl){:target="_blank"} y abrirla con doble clic.
+    Si `wsl --list --online`{:.yercod} no muestra `Ubuntu-26.04` o la instalación responde *Invalid distribution name*, ejecuta antes `wsl --update`{:.yercod} y vuelve a probar. Como alternativa, puedes instalar **Ubuntu** desde la **Microsoft Store** o descargar la imagen `.wsl` desde [ubuntu.com/download/wsl](https://ubuntu.com/download/wsl){:target="_blank"} y abrirla con doble clic.
 
 **👉 Paso 3 — Terminal de Windows**
 
 La **Terminal de Windows** es una herramienta «todo en uno» disponible de forma gratuita en la Microsoft Store (en Windows 11 ya viene instalada). Una vez instalada, basta con buscarla en el menú Inicio para ejecutarla. También se puede instalar con winget:
 
-```powershell
+```powershell title="Windows PowerShell"
 winget install --id Microsoft.WindowsTerminal -e
 ```
 
@@ -125,15 +102,15 @@ Comandos útiles de WSL desde PowerShell:
 | `wsl --update` | Actualiza WSL a la última versión |
 | `wsl --shutdown` | Apaga todas las distribuciones (útil si algo se queda colgado) |
 
-#### Conflictos
-**WSL 2** requiere que la característica de **Hyper-V** (el hipervisor nativo de Windows) esté activada obligatoriamente. En el pasado, cuando Hyper-V estaba activo, VirtualBox no podía utilizar su propio motor de virtualización de manera eficiente, lo que causaba que las máquinas virtuales de VirtualBox funcionaran con un rendimiento muy lento o directamente se cerraran con errores (como pantallas azules o fallos al iniciar).
+!!! warning "Conflictos con VirtualBox"
+    **WSL 2** requiere que la característica de **Hyper-V** (el hipervisor nativo de Windows) esté activada obligatoriamente. En el pasado, cuando Hyper-V estaba activo, VirtualBox no podía utilizar su propio motor de virtualización de manera eficiente, lo que causaba que las máquinas virtuales de VirtualBox funcionaran con un rendimiento muy lento o directamente se cerraran con errores (como pantallas azules o fallos al iniciar).
 
-**Solución**:
+    **Solución**:
 
-![terminal](../assets/img/03cont/con-08.png)
+    ![terminal](../assets/img/03cont/con-08.png)
 
-- Si la consola te devuelve hypervisorlaunchtype **Auto**, significa que el hipervisor de Windows arranca automáticamente con el sistema (necesario para Docker Desktop, WSL 2 y máquinas virtuales de Hyper-V).
-- Si te devuelve hypervisorlaunchtype **Off**, significa que está desactivado (lo que permite que programas como VirtualBox funcionen sin conflictos de virtualización a nivel de hardware, pero impedirá que Docker y WSL 2 funcionen).
+    - Si la consola te devuelve hypervisorlaunchtype **Auto**, significa que el hipervisor de Windows arranca automáticamente con el sistema (necesario para Docker Desktop, WSL 2 y máquinas virtuales de Hyper-V).
+    - Si te devuelve hypervisorlaunchtype **Off**, significa que está desactivado (lo que permite que programas como VirtualBox funcionen sin conflictos de virtualización a nivel de hardware, pero impedirá que Docker y WSL 2 funcionen).
 
 ## 📟 VS Code
 **Visual Studio Code** es un editor de código gratuito y multiplataforma (Windows, Linux, macOS) desarrollado por Microsoft. A diferencia de un IDE pesado como Visual Studio o IntelliJ, VSCode nace como un editor ligero que se convierte en un entorno de desarrollo completo mediante **extensiones**: la base del programa es la misma para todo el mundo, y cada perfil (desarrollador web, científico de datos, administrador de sistemas) lo adapta instalando el conjunto de extensiones que necesita.
@@ -141,10 +118,9 @@ Comandos útiles de WSL desde PowerShell:
 ### Primeros pasos
 - **Windows**: se descarga el instalador desde [code.visualstudio.com](https://code.visualstudio.com/){:target="_blank"} o se instala con el gestor de paquetes `winget install Microsoft.VisualStudioCode`{: .yercod }.
 - **Linux (Debian/Ubuntu)**: `sudo apt install code`{: .yercod } tras añadir el repositorio oficial de Microsoft, o descargando el paquete `.deb` directamente.
-- **macOS**: descarga directa del `.zip` desde la web oficial, o `brew install --cask visual-studio-code` si se usa Homebrew.
 
 !!! tip "Añadir VSCode al PATH"
-    Durante la instalación en Windows, marca la casilla **"Add to PATH"**. Esto permite abrir cualquier carpeta directamente desde una terminal con el comando `code .` (el punto significa "la carpeta actual"), en lugar de tener que abrir VSCode y luego navegar manualmente hasta el proyecto.
+    Durante la instalación en Windows, marca la casilla **"Add to PATH"**. Esto permite abrir cualquier carpeta directamente desde una terminal con el comando `code .`{:.yercod} (el punto significa "la carpeta actual"), en lugar de tener que abrir VSCode y luego navegar manualmente hasta el proyecto.
 
 Al abrir VSCode por primera vez conviene familiarizarse con las zonas principales de la interfaz:
 
@@ -171,19 +147,19 @@ VSCode organiza el trabajo en torno a **carpetas**, no en torno a archivos suelt
 - **Abrir una carpeta**: `Archivo → Abrir carpeta...` o, desde la terminal, situarse en el directorio deseado y ejecutar `code .`{: .yercod }. Todo lo que haya dentro de esa carpeta —incluida una posible carpeta `.git`— pasa a formar parte del "espacio de trabajo".
 - **Configuración por proyecto**: la carpeta oculta `.vscode/` dentro de un proyecto permite guardar ajustes específicos (`settings.json`), tareas automatizadas (`tasks.json`) y configuraciones de depuración (`launch.json`) que solo aplican a ese proyecto, sin afectar a la configuración global del editor.
 
-#### Atajos útiles
-| Atajo (Windows/Linux) | Acción |
-|---|---|
-| `Ctrl+P` | Buscador rápido de archivos por nombre |
-| `Ctrl+Mayús+P` | Paleta de comandos (acceso a cualquier función del editor) |
-| `Ctrl+ñ` | Mostrar u ocultar la terminal integrada |
-| `Ctrl+B` | Mostrar u ocultar la barra lateral |
-| `Ctrl+S` | Guardar el archivo |
-| `Ctrl+/` | Comentar o descomentar la línea o selección actual |
-| `Ctrl+Mayús+E` | Ir al explorador de archivos |
-| `Ctrl+Mayús+G` | Ir al panel de control de código fuente (Git) |
+??? tip "Atajos útiles"
+    | Atajo (Windows/Linux) | Acción |
+    |---|---|
+    | `Ctrl+P` | Buscador rápido de archivos por nombre |
+    | `Ctrl+Mayús+P` | Paleta de comandos (acceso a cualquier función del editor) |
+    | `Ctrl+ñ` | Mostrar u ocultar la terminal integrada |
+    | `Ctrl+B` | Mostrar u ocultar la barra lateral |
+    | `Ctrl+S` | Guardar el archivo |
+    | `Ctrl+/` | Comentar o descomentar la línea o selección actual |
+    | `Ctrl+Mayús+E` | Ir al explorador de archivos |
+    | `Ctrl+Mayús+G` | Ir al panel de control de código fuente (Git) |
 
-### Extensiones
+#### Extensiones
 La potencia real de VSCode aparece al instalar extensiones orientadas al perfil de administración de sistemas. Se instalan desde el icono de piezas de puzzle de la barra de actividad, o con el comando `code --install-extension <id>`{: .yercod } desde la terminal.
 
 | Extensión | Autor | Para qué sirve |
@@ -203,18 +179,18 @@ Trabajar desde Ubuntu dentro de WSL permite utilizar herramientas Linux reales y
 
 1. Abrir Ubuntu (WSL) en la **Terminal de Windows**, crear el directorio **nombrescript** (directorio de trabajo del módulo) y, una vez ubicados en él, abrir el Visual Studio Code en dicha ubicación. Esto abre el Visual Studio Code, lo conecta automáticamente con WSL y permite trabajar como si estuvieras en Linux real.
 
-    ```bash
+    ```bash title="Bash"
     cd ~
     mkdir nombrescript
     cd nombrescript
     code .
     ```
 
-    > La primera vez, `code .` instala automáticamente el componente **VS Code Server** en Ubuntu. En la esquina inferior izquierda debe aparecer **WSL: Ubuntu-26.04**, señal de que estás trabajando dentro de Linux.
+    La primera vez, `code .`{:.yercod} instala automáticamente el componente **VS Code Server** en Ubuntu. En la esquina inferior izquierda debe aparecer **WSL: Ubuntu-26.04**, señal de que estás trabajando dentro de Linux.
 
 2. En el **Explorador** pulsa *Nuevo archivo*, llámalo `hola.sh`, escribe el script y guárdalo con `Ctrl+S`:
 
-    ```bash
+    ```bash title="Bash"
     #!/bin/bash
     # hola.sh - Mi primer script en Bash
     echo "Hola mundo"
@@ -223,7 +199,7 @@ Trabajar desde Ubuntu dentro de WSL permite utilizar herramientas Linux reales y
 
 3. Abre la terminal integrada (`Ctrl+Ñ`), dale permiso de ejecución y ejecútalo:
 
-    ```bash
+    ```bash title="Bash"
     chmod +x hola.sh
     ./hola.sh
     ```
@@ -234,7 +210,7 @@ Trabajar desde Ubuntu dentro de WSL permite utilizar herramientas Linux reales y
     ```
 
 !!! note "¿Qué es `#!/bin/bash`?"
-    La primera línea se llama **shebang** e indica al sistema qué intérprete debe ejecutar el script. El `chmod +x` lo marca como ejecutable y `./` le dice a Bash que lo busque en la carpeta actual.
+    La primera línea se llama **shebang** e indica al sistema qué intérprete debe ejecutar el script. El `chmod +x`{:.yercod} lo marca como ejecutable y `./` le dice a Bash que lo busque en la carpeta actual.
 
 ## 🖥️ Scripting en Bash
 El **scripting** consiste en la creación y ejecución de secuencias de comandos que automatizan tareas, estos  suelen estar escritos en lenguajes de alto nivel como Python, Ruby, Perl, JavaScript o Shell, y permiten agilizar procesos repetitivos. Son fáciles de aprender y usar, se escriben dinámicamente sin necesidad de un archivo de punto de entrada y se pueden ejecutar directamente en una terminal. 
@@ -246,67 +222,99 @@ El **scripting** consiste en la creación y ejecución de secuencias de comandos
 - **Usabilidad**: Es ampliamente utilizado en servidores para administrar sistemas y realizar tareas de mantenimiento.
 
 ### Comandos
-| Comando | Descripción | Ejemplo |
-|---|---|---|
-|**Navegación de Directorios**{:.yerbold}|||
-| `pwd` | Muestra la ruta actual | `pwd` |
-| <br>`ls` | Lista los archivos y carpetas en el directorio actual<br>Lista con detalles <br>Muestra archivos ocultos| `ls`<br>`ls -l` <br>`ls -a` |
-| <br>`cd` | Cambia al directorio especificado <br> Retrocede un nivel en el árbol de directorios <br> Cambia al directorio principal del usuario | `cd /var/www` <br> `cd ..`<br>`cd ~` |
-|**Gestión de Archivos y Directorios**{:.yerbold}|||
-| `touch <archivo>` | Crea un archivo vacío | `touch notas.txt` |
-| `mkdir <directorio>` | Crea un nuevo directorio | `mkdir proyectos` |
-| `rm` | Elimina un archivo <br> Elimina un directorio y su contenido recursivamente | `rm archivo.txt`<br> `rm -r carpeta_vieja`|
-| `cp <origen> <destino>` | Copia archivos o directorios | `cp notas.txt copia_notas.txt` |
-| `mv <origen> <destino>` | Mueve o renombra archivos o directorios | `mv documento.txt /tmp/` |
-|**Visualización y Edición de Archivos**{:.yerbold}|||
-| `cat <archivo>` | Muestra el contenido completo de un archivo | `cat /etc/hosts` |
-| `head <archivo>` | Muestra las primeras 10 líneas de un archivo | `head -n 5 log.txt` |
-| `tail <archivo>` | Muestra las últimas 10 líneas de un archivo | `tail -f /var/log/syslog` |
-| `nano <archivo>` | Edita el archivo usando el editor de texto `nano` | `nano config.json` |
-|**Redirección y Pipes**{:.yerbold}|||
-| `>` | Redirecciona la salida a un archivo (sobrescribiendo) | `echo "Hello" > archivo.txt` |
-| `>>` | Redirecciona la salida y la añade al final del archivo | `echo "Nueva línea" >> archivo.txt` |
-| `<` | Toma la entrada desde un archivo | `sort < lista.txt` |
-| `|` | Pasa la salida de un comando como entrada de otro | `cat archivo.txt | grep "texto"` |
-|**Búsqueda**{:.yerbold}|||
-| `grep <texto> <archivo>` | Busca texto específico dentro de un archivo <br> Búsqueda sin distinguir mayúsculas/minúsculas| `grep "ERROR" app.log`<br> `grep -i "texto" archivo.txt` |
-| `find <directorio> -name <nombre>` | Busca archivos o directorios por nombre | `find . -name "*.pdf"` |
-|**Procesamiento de Texto**{:.yerbold}|||
-| `awk` | Procesamiento y análisis de texto en función de patrones | `awk '{print $1}' archivo.txt`<br>`awk '/patrón/ {print $0}' archivo.txt`<br>`awk -F , '{print $2}' archivo.csv` |
-| `cut` | Extrae secciones de cada línea de un archivo o entrada estándar | `cut -d: -f1 /etc/passwd`<br>`cut -c1-5 archivo.txt`<br>`cut -f2 archivo.txt` |
-| `sed` | Editor de flujo para realizar sustituciones y manipulaciones de texto | `sed 's/patrón/nuevo_texto/g' archivo.txt`<br>`sed -n '2,4p' archivo.txt`<br>`sed '/^$/d' archivo.txt` |
-|**Alias**{:.yerbold}|||
-| `alias nombre='comando'` | Crea un alias para un comando | `alias ll='ls -la'` |
-| `unalias nombre` | Elimina un alias existente | `unalias ll` |
-|**Comandos Útiles**{:.yerbold}|||
-| `echo <texto>` | Muestra un texto en la terminal | `echo "Hola mundo"` |
-| `date` | Muestra la fecha y hora actual | `date` |
-| `clear` | Limpia la pantalla de la terminal | `clear` |
-| `history` | Muestra el historial de comandos ejecutados | `history` |
-| `whoami` | Muestra el usuario actual en la sesión | `whoami` |
-| `uname -a` | Muestra información detallada del sistema | `uname -a` |
-| `df -h` | Muestra el uso de espacio en disco de forma legible | `df -h` |
-| `du -h <archivo/directorio>` | Muestra el tamaño de un archivo o directorio | `du -h /var/log` |
-| `uptime` | Muestra el tiempo que el sistema ha estado activo | `uptime` |
-|**Permisos**{:.yerbold}|||
-| `chmod <permisos> <archivo>` | Cambia los permisos de acceso de un archivo | `chmod 755 script.sh`<br>`chmod +x script.sh`<br>`chmod -r archivo.txt` |
-| `chown <usuario>:<grupo> <archivo>` | Cambia el propietario y/o grupo de un archivo o directorio | `chown usuario archivo.txt`<br>`chown usuario:grupo archivo.txt`<br>`chown -R usuario:grupo /var/www` |
-| `chgrp <grupo> <archivo>` | Cambia el grupo al que pertenece un archivo o directorio | `chgrp grupo archivo.txt`<br>`chgrp -R grupo /directorio` |
-| `umask <máscara>` | Establece los permisos por defecto para nuevos archivos/directorios | `umask 022`<br>`umask 077` |
-|**Redes**{:.yerbold}|||
-| `ping <dirección>` | Prueba la conectividad de red con un host | `ping google.com` |
-| `ifconfig` | Muestra la configuración de red (sistemas legados) | `ifconfig` |
-| `ip addr` | Muestra la configuración de red en sistemas modernos | `ip addr` |
-| `curl <URL>` | Realiza solicitudes HTTP y descarga contenido | `curl https://api.example.com` |
-| `wget <URL>` | Descarga archivos directamente desde Internet | `wget https://example.com/file.zip` |
-| `ssh usuario@host` | Inicia una conexión remota segura por SSH | `ssh root@192.168.1.1` |
-| `scp <origen> <destino>` | Copia archivos de forma segura entre hosts | `scp foto.jpg usuario@servidor:/ruta/` |
-| `netstat -tuln` | Muestra las conexiones de red activas y puertos en uso | `netstat -tuln` |
-|**Gestión de Procesos**{:.yerbold}|||
-| `ps` | Muestra los procesos en ejecución | `ps aux` |
-| `top` | Muestra una lista dinámica y en tiempo real de los procesos | `top` |
-| `kill <PID>` | Termina un proceso utilizando su ID de proceso (PID) | `kill 1234` |
-| `killall <nombre>` | Termina todos los procesos asociados a ese nombre | `killall firefox` |
+Pulsa en cada grupo para ver sus comandos.
+
+??? example comandos "Navegación de directorios"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `pwd` | Muestra la ruta actual | |
+    | `ls` | Lista los archivos y carpetas en el directorio actual<br>Lista con detalles <br>Muestra archivos ocultos| `ls`<br>`ls -l` <br>`ls -a` |
+    | `cd` | Cambia al directorio especificado <br> Retrocede un nivel en el árbol de directorios <br> Cambia al directorio principal del usuario | `cd /var/www` <br> `cd ..`<br>`cd ~` |
+
+??? example comandos "Gestión de archivos y directorios"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `touch <archivo>` | Crea un archivo vacío | `touch notas.txt` |
+    | `mkdir <directorio>` | Crea un nuevo directorio | `mkdir proyectos` |
+    | `rm` | Elimina un archivo <br> Elimina un directorio y su contenido recursivamente | `rm archivo.txt`<br> `rm -r carpeta_vieja`|
+    | `cp <origen> <destino>` | Copia archivos o directorios | `cp notas.txt copia_notas.txt` |
+    | `mv <origen> <destino>` | Mueve o renombra archivos o directorios | `mv documento.txt /tmp/` |
+
+??? example comandos "Visualización y edición de archivos"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `cat <archivo>` | Muestra el contenido completo de un archivo | `cat /etc/hosts` |
+    | `head <archivo>` | Muestra las primeras 10 líneas de un archivo | `head -n 5 log.txt` |
+    | `tail <archivo>` | Muestra las últimas 10 líneas de un archivo | `tail -f /var/log/syslog` |
+    | `nano <archivo>` | Edita el archivo usando el editor de texto `nano` | `nano config.json` |
+
+??? example comandos "Redirección y pipes"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `>` | Redirecciona la salida a un archivo (sobrescribiendo) | `echo "Hello" > archivo.txt` |
+    | `>>` | Redirecciona la salida y la añade al final del archivo | `echo "Nueva línea" >> archivo.txt` |
+    | `<` | Toma la entrada desde un archivo | `sort < lista.txt` |
+    | `|` | Pasa la salida de un comando como entrada de otro | `cat archivo.txt | grep "texto"` |
+
+??? example comandos "Búsqueda"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `grep <texto> <archivo>` | Busca texto específico dentro de un archivo <br> Búsqueda sin distinguir mayúsculas/minúsculas| `grep "ERROR" app.log`<br> `grep -i "texto" archivo.txt` |
+    | `find <directorio> -name <nombre>` | Busca archivos o directorios por nombre | `find . -name "*.pdf"` |
+
+??? example comandos "Procesamiento de texto"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `awk` | Procesamiento y análisis de texto en función de patrones | `awk '{print $1}' archivo.txt`<br>`awk '/patrón/ {print $0}' archivo.txt`<br>`awk -F , '{print $2}' archivo.csv` |
+    | `cut` | Extrae secciones de cada línea de un archivo o entrada estándar | `cut -d: -f1 /etc/passwd`<br>`cut -c1-5 archivo.txt`<br>`cut -f2 archivo.txt` |
+    | `sed` | Editor de flujo para realizar sustituciones y manipulaciones de texto | `sed 's/patrón/nuevo_texto/g' archivo.txt`<br>`sed -n '2,4p' archivo.txt`<br>`sed '/^$/d' archivo.txt` |
+
+??? example comandos "Alias"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `alias nombre='comando'` | Crea un alias para un comando | `alias ll='ls -la'` |
+    | `unalias nombre` | Elimina un alias existente | `unalias ll` |
+
+??? example comandos "Comandos útiles"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `echo <texto>` | Muestra un texto en la terminal | `echo "Hola mundo"` |
+    | `date` | Muestra la fecha y hora actual | |
+    | `clear` | Limpia la pantalla de la terminal | |
+    | `history` | Muestra el historial de comandos ejecutados | |
+    | `whoami` | Muestra el usuario actual en la sesión | |
+    | `uname -a` | Muestra información detallada del sistema | |
+    | `df -h` | Muestra el uso de espacio en disco de forma legible | |
+    | `du -h <archivo/directorio>` | Muestra el tamaño de un archivo o directorio | `du -h /var/log` |
+    | `uptime` | Muestra el tiempo que el sistema ha estado activo | |
+
+??? example comandos "Permisos"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `chmod <permisos> <archivo>` | Cambia los permisos de acceso de un archivo | `chmod 755 script.sh`<br>`chmod +x script.sh`<br>`chmod -r archivo.txt` |
+    | `chown <usuario>:<grupo> <archivo>` | Cambia el propietario y/o grupo de un archivo o directorio | `chown usuario archivo.txt`<br>`chown usuario:grupo archivo.txt`<br>`chown -R usuario:grupo /var/www` |
+    | `chgrp <grupo> <archivo>` | Cambia el grupo al que pertenece un archivo o directorio | `chgrp grupo archivo.txt`<br>`chgrp -R grupo /directorio` |
+    | `umask <máscara>` | Establece los permisos por defecto para nuevos archivos/directorios | `umask 022`<br>`umask 077` |
+
+??? example comandos "Redes"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `ping <dirección>` | Prueba la conectividad de red con un host | `ping google.com` |
+    | `ifconfig` | Muestra la configuración de red (sistemas legados) | |
+    | `ip addr` | Muestra la configuración de red en sistemas modernos | |
+    | `curl <URL>` | Realiza solicitudes HTTP y descarga contenido | `curl https://api.example.com` |
+    | `wget <URL>` | Descarga archivos directamente desde Internet | `wget https://example.com/file.zip` |
+    | `ssh usuario@host` | Inicia una conexión remota segura por SSH | `ssh root@192.168.1.1` |
+    | `scp <origen> <destino>` | Copia archivos de forma segura entre hosts | `scp foto.jpg usuario@servidor:/ruta/` |
+    | `netstat -tuln` | Muestra las conexiones de red activas y puertos en uso | |
+
+??? example comandos "Gestión de procesos"
+    | Comando | Qué hace | Ejemplo |
+    |---|---|---|
+    | `ps` | Muestra los procesos en ejecución | `ps aux` |
+    | `top` | Muestra una lista dinámica y en tiempo real de los procesos | |
+    | `kill <PID>` | Termina un proceso utilizando su ID de proceso (PID) | `kill 1234` |
+    | `killall <nombre>` | Termina todos los procesos asociados a ese nombre | `killall firefox` |
 
 #### Wildcards
 | Comodín | Significado                                 | Ejemplo             | Coincidencias típicas             |
@@ -319,19 +327,9 @@ El **scripting** consiste en la creación y ejecución de secuencias de comandos
 | `{uno,dos}` | Expansión de lista, separado por comas  | `echo {uno,dos}`    | `uno dos` (expande ambas opciones)|
 | `{1..3}` | Expansión de rango numérico o alfabético   | `file{1..3}.txt`    | `file1.txt`, `file2.txt`, `file3.txt` |
 
-### Estructura
-Un script de Bash no es más que una lista de comandos guardada en un archivo, pero lo que convierte esa lista en un **programa** capaz de tomar decisiones y adaptarse a distintas situaciones son sus **estructuras de control**. Este apartado las presenta separadas por tipo —secuenciales, condicionales, repetitivas y funciones— porque cada una resuelve un problema distinto y conviene tenerlas bien diferenciadas antes de empezar a combinarlas en scripts reales de administración de sistemas.
-
-![Los cuatro tipos de estructura de control en un script Bash: secuencial, condicional, repetitiva y función](../assets/img/05script/bash-flujo-control.svg)
-
-- **Estructura secuencial**: ejecución de instrucciones en el orden en que aparecen, sin saltos ni repeticiones.
-- **Estructura condicional**: bloque de código que se ejecuta solo si se cumple (o no) una condición (`if`, `case`).
-- **Estructura repetitiva (bucle)**: bloque de código que se ejecuta varias veces (`for`, `while`, `until`).
-- **Función**: bloque de código con nombre propio, reutilizable y que puede recibir parámetros.
-
-#### Sintaxis
+### Sintaxis básica
 En **GNU/Linux**, los scripts suelen tener extensiones como .bash o **.sh** (no obligatorias), y es importante incluir la primera línea `#!/bin/bash`{:.yercod} para que funcionen correctamente. 
-  ```bash
+  ```bash title="Bash"
   #!/bin/bash
   #!/bin/ksh
   #!/bin/csh
@@ -371,7 +369,7 @@ En Bash no es necesario declarar **tipo** pero en otros lenguajes si:
   - Diccionario → `{"nombre":"Juan"}`  
   - Null → `None/null` 
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 nombre="Juan"           # Asignar variable
 echo "Hola, $nombre!"   # Mostrar variable
@@ -405,7 +403,7 @@ unset nombre            #Eliminar variable
 | `--` Decremento            |                        |                               | `=`                          |
 
 ### ⌨️ echo y read
-Un script se comunica con el usuario de dos formas: **escribe** en pantalla con `echo`{:.yercod} y **lee** lo que se teclea con `read`{:.yercod}. En otros lenguajes estas órdenes se llaman *write* y *read*; en Bash, para escribir se usa `echo`.
+Un script se comunica con el usuario de dos formas: **escribe** en pantalla con `echo`{:.yercod} y **lee** lo que se teclea con `read`{:.yercod}. En otros lenguajes estas órdenes se llaman *write* y *read*; en Bash, para escribir se usa `echo`{:.yercod}.
 
 #### Escribir con echo
 Muestra un texto en la terminal y salta de línea al final.
@@ -436,7 +434,7 @@ Detiene el script hasta que el usuario escribe algo y pulsa <kbd>Enter</kbd>, y 
 
 Ejemplo con las dos órdenes:
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 # ficha.sh - Pide unos datos y los muestra
 
@@ -462,14 +460,26 @@ Tu contraseña tiene 6 caracteres.
 ```
 
 !!! warning "Con read, la variable va sin `$`"
-    Se escribe `read nombre`, no `read $nombre`. El signo `$` solo se usa para **consultar** el valor, por ejemplo en `echo "$nombre"`. La pregunta de `-p` va siempre **antes** del nombre de la variable.
+    Se escribe `read nombre`{:.yercod}, no `read $nombre`{:.yercod}. El signo `$` solo se usa para **consultar** el valor, por ejemplo en `echo "$nombre"`{:.yercod}. La pregunta de `-p` va siempre **antes** del nombre de la variable.
 
 !!! question "Ejercicio 3 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}"
+
+### Estructuras
+Un script de Bash no es más que una lista de comandos guardada en un archivo, pero lo que convierte esa lista en un **programa** capaz de tomar decisiones y adaptarse a distintas situaciones son sus **estructuras de control**. Este apartado las presenta separadas por tipo —secuenciales, condicionales, repetitivas y funciones— porque cada una resuelve un problema distinto y conviene tenerlas bien diferenciadas antes de empezar a combinarlas en scripts reales de administración de sistemas.
+
+![Los cuatro tipos de estructura de control en un script Bash: secuencial, condicional, repetitiva y función](../assets/img/05script/bash-flujo-control.svg)
+
+- **Estructura secuencial**: ejecución de instrucciones en el orden en que aparecen, sin saltos ni repeticiones.
+- **Estructura condicional**: bloque de código que se ejecuta solo si se cumple (o no) una condición (`if`, `case`).
+- **Estructura repetitiva (bucle)**: bloque de código que se ejecuta varias veces (`for`, `while`, `until`).
+- **Función**: bloque de código con nombre propio, reutilizable y que puede recibir parámetros.
 
 ### 👉 Secuenciales
 Una estructura **secuencial** es, simplemente, la ejecución de instrucciones **una detrás de otra, en el orden en que aparecen en el archivo**, sin saltos ni repeticiones. Es la estructura por defecto de cualquier script: si no se usa ningún condicional ni ningún bucle, el intérprete de Bash lee el archivo de arriba abajo y ejecuta cada línea exactamente una vez.
 
-```bash
+![Estructura secuencial: variables, entrada, proceso y salida, una instrucción detrás de otra](../assets/img/05script/bash-secuencial.svg)
+
+```bash title="Bash"
 #!/bin/bash
 # Script secuencial: informe básico del sistema
 
@@ -485,12 +495,14 @@ echo "== Fin del informe =="
 Al ejecutar este script (`bash informe.sh`{:.yercod}), Bash procesa cada línea en el orden exacto en que está escrita: primero imprime el título, luego la fecha, luego el usuario, y así sucesivamente hasta la última línea. No hay ninguna decisión ni ninguna repetición: **cada instrucción se ejecuta una única vez**, en el orden en que el autor la escribió.
 
 !!! note "La secuencia también incluye el orden de las variables"
-    Un error habitual de quien empieza con Bash es usar una variable antes de haberla asignado (por ejemplo, `echo "Hola, $nombre"` antes de la línea `nombre="Ana"`). Como Bash ejecuta de forma secuencial y no "adivina" declaraciones futuras, en ese caso `$nombre` estaría vacía en el momento de imprimirse.
+    Un error habitual de quien empieza con Bash es usar una variable antes de haberla asignado (por ejemplo, `echo "Hola, $nombre"`{:.yercod} antes de la línea `nombre="Ana"`). Como Bash ejecuta de forma secuencial y no "adivina" declaraciones futuras, en ese caso `$nombre` estaría vacía en el momento de imprimirse.
 
 !!! question "Ejercicios del 01 al 40 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}" 
 
 ### 👉 Condicionales
 Una estructura **condicional** permite que el script tome un camino u otro **según se cumpla o no una condición**. Es la herramienta que convierte un script de "hacer siempre lo mismo" en un script que reacciona a la situación real del sistema (¿existe el archivo?, ¿el proceso sigue vivo?, ¿el disco está lleno?).
+
+![Tipos de condicional: if, if-else, if-elif-else y case](../assets/img/05script/bash-condicionales.svg)
 
 | Estructura | Cuándo usarla |
 |---|---|
@@ -498,7 +510,7 @@ Una estructura **condicional** permite que el script tome un camino u otro **seg
 | `case` | Comparar una única variable contra una lista cerrada de valores posibles |
 
 #### if / elif / else
-```bash
+```bash title="Bash"
 #!/bin/bash
 # Comprueba el espacio libre en la partición raíz
 
@@ -523,32 +535,37 @@ En Bash, las **comparaciones** se pueden hacer de varias formas según el **tipo
 - **Operadores numéricos válidos:**  `-lt`, `-le`, `-gt`, `-ge`, `-eq`, `-ne`
 - **Operadores de cadena válidos:**  `=`, `!=`, `-z`, `-n`
 
-```bash
+```bash title="Bash"
 if [ "$a" -lt "$b" ]; then
   echo "a es menor que b"
 fi
 ```
->⚠️ Ojo: los operadores `<` y `>` **no** se usan aquí para números; serían redirecciones.
+
+!!! warning "Ojo"
+    Los operadores `<` y `>` **no** se usan aquí para números; serían redirecciones.
 
 **2 `[[ ... ]]`{:.yercod}** Prueba extendida de Bash **más moderna y segura**, y permite **comparaciones de cadenas con wildcards y patrones (`==`, `!=`, `=~`)** y combinaciones con `&&` o `||`
 
-```bash
+```bash title="Bash"
 if [[ "$nombre" == A* ]]; then
   echo "Comienza por A"
 elif [[ "$edad" -ge 18 && "$edad" -le 30 ]]; then
   echo "Entre 18 y 30"
 fi
 ```
-> ⚠️ Recomendado para scripts Bash actuales.
+
+!!! tip "Recomendado para scripts de Bash actuales"
 
 **3 `(( ... ))`{:.yercod}** Expresiones aritméticas que se usan para **operaciones numéricas** sin necesidad de `-lt` ni comillas usando los operadores `>`, `<`, `>=`, `<=`, `==`, `!=`.
 
-```bash
+```bash title="Bash"
 if (( a < b )); then
   echo "a es menor que b"
 fi
 ```
-> ⚠️ Dentro de `(( ))` no se usa `$` delante de las variables.
+
+!!! warning "Ojo"
+    Dentro de `(( ))` no se usa `$` delante de las variables.
 
 **RESUMEN**
 
@@ -565,7 +582,7 @@ fi
 | Comparar números | `(( a < b ))` o `[ $a -lt $b ]` | Usa `(( ))` si es Bash puro |
 | Comparar cadenas | `[[ $a == "hola" ]]` | Más robusto que `[ ]` |
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 archivo="/etc/nginx/nginx.conf"
 
@@ -579,7 +596,7 @@ else
 fi
 ```
 
-```bash
+```bash title="Bash"
 if [ -f "$archivo" ] && [ -r "$archivo" ]; then
     echo "Existe y se puede leer"
 fi
@@ -594,7 +611,7 @@ En la mayoría de lenguajes (Python, Java, C...) **true** y **false** son valore
 - **0** → el comando funcionó bien → Bash lo interpreta como verdadero
 - **Cualquier otro número (1, 2, 127...)** → el comando falló → Bash lo interpreta como falso
 
-```bash
+```bash title="Bash"
 [ 5 -gt 3 ]
 echo $?    # 0 → "verdadero"
 
@@ -606,7 +623,7 @@ Como solo se mira el código de salida, puedes poner cualquier **comando** en la
 
 **1 `grep`{:.yercod}** Este ejemplo busca un nombre de usuario dentro de los archivos de un directorio `lib`. Si el usuario se encuentra, se ejecuta un comando (en este caso, imprimir un mensaje).
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 usuario="yeray"
 directorio="lib"
@@ -621,13 +638,13 @@ fi
 
 **Explicación:**  
 
-- `grep -R` recorre recursivamente todos los archivos del directorio.  
-- `-q` hace que `grep` no imprima nada, solo devuelve el estado de salida (0 si encuentra coincidencias).  
+- `grep -R`{:.yercod} recorre recursivamente todos los archivos del directorio.  
+- `-q` hace que `grep`{:.yercod} no imprima nada, solo devuelve el estado de salida (0 si encuentra coincidencias).  
 - El condicional `if` evalúa el estado de salida y ejecuta la acción correspondiente.
 
 **2 `find`{:.yercod}** Este ejemplo busca un archivo específico dentro del directorio `lib`. Si el archivo existe, se ejecuta una acción (por ejemplo, mostrar su contenido).
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 directorio="lib"
 archivo_buscado="config.txt"
@@ -645,7 +662,7 @@ fi
 **Explicación:**  
 
 - **`encontrado=$(find ...)`**: guarda la ruta del archivo. Si no hay coincidencias, la variable queda vacía.
-- **`[ -n "$encontrado" ]`**: se cumple si la variable **no está vacía**, es decir, si el archivo existe. No sirve poner `find` directamente en el `if`, porque su código de salida es **0** aunque no encuentre nada.
+- **`[ -n "$encontrado" ]`**: se cumple si la variable **no está vacía**, es decir, si el archivo existe. No sirve poner `find`{:.yercod} directamente en el `if`, porque su código de salida es **0** aunque no encuentre nada.
 - **`-name `**: Busca un archivo en el directorio especificado por la variable `$directorio` (asumiendo que está definida en el *script*).
 - **`-print`**: Imprime el nombre del archivo encontrado.
 - **`-quit`**: Termina la búsqueda **inmediatamente** después de encontrar la primera coincidencia.
@@ -653,7 +670,7 @@ fi
 #### case
 Alternativa a encadenar muchos `elif` cuando se compara una misma variable contra varios valores posibles, similar al `switch` de otros lenguajes:
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 echo "Selecciona una acción: start|stop|restart|status"
 read accion
@@ -699,7 +716,7 @@ Recorre una lista de elementos **conocida** de antemano: un rango de números, l
 
 ✔️ Úsalo cuando sabes cuántas veces vas a repetir algo o tienes una lista definida.
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 # Recorre un rango de números
 for i in {1..5}; do
@@ -735,7 +752,7 @@ done
 #### Bucle while
 Repite el bloque **mientras** la condición evaluada al principio de cada vuelta sea verdadera. Se usa cuando **no se sabe** de antemano cuántas iteraciones harán falta.
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 # Espera hasta que un servicio responda, con un máximo de 10 intentos
 intentos=0
@@ -765,7 +782,7 @@ done < /etc/passwd
 #### Bucle until
 Es el inverso lógico de `while`: repite el bloque **hasta que** la condición se cumpla, es decir, mientras sea falsa.
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 # Reintenta una conexión hasta que tenga éxito
 contador=1
@@ -790,7 +807,7 @@ Ambas palabras clave alteran el flujo normal de un bucle desde dentro:
 - **`break`**: termina el bucle inmediatamente, saltando a la primera instrucción posterior al `done`.
 - **`continue`**: interrumpe la iteración actual y salta directamente a la siguiente vuelta del bucle, sin ejecutar el resto del cuerpo.
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 for numero in 1 2 3 4 5 6 7 8 9 10; do
     if [ "$numero" -eq 7 ]; then
@@ -819,7 +836,7 @@ Una función debe **declararse antes de ser llamada** en el flujo secuencial del
 
 Hay dos sintaxis equivalentes para declarar una función en Bash:
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 
 # Forma 1: con la palabra clave function (más explícita)
@@ -839,7 +856,7 @@ despedirse
 #### Parámetros
 Al llamar a una función con argumentos, estos se reciben dentro de ella exactamente igual que los argumentos de línea de comandos de un script: `$1`, `$2`, etc.
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 
 crear_usuario() {
@@ -877,7 +894,7 @@ Bash no permite que una función "devuelva" directamente una cadena de texto o u
 | `return <n>` | Un código numérico de 0 a 255 | `$?` justo después de la llamada | Indicar éxito/error, tomar decisiones con `if función; then` |
 | `echo "valor"` | Cualquier cadena de texto | `variable=$(funcion)` | Obtener un dato calculado dentro de la función |
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 
 # return: para indicar éxito/fracaso
@@ -913,7 +930,7 @@ echo "El resultado de la multiplicación es: $resultado"
 #### Variables locales
 Por defecto, cualquier variable definida dentro de una función es **global**: si una función modifica una variable con el mismo nombre que otra ya existente fuera de ella, la sobrescribe, lo que puede provocar errores muy difíciles de rastrear en scripts grandes. La palabra clave **`local`** restringe el alcance de la variable al cuerpo de la función:
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 contador=100
 
@@ -937,7 +954,7 @@ Al ejecutar este script, dentro de la función se imprime `2`, pero fuera se sig
 ### Script de ejemplo
 El siguiente script (`comprobar_servicios.sh`) combina las **cuatro estructuras** vistas en este apartado para resolver una tarea realista de administración: comprobar el estado de una lista de servicios del sistema y generar un pequeño informe.
 
-```bash
+```bash title="Bash"
 #!/bin/bash
 
 # --- Estructura secuencial: preparación inicial donde declaramos variables ---
@@ -1002,13 +1019,13 @@ Este ejemplo recorre las cuatro piezas del temario en un único script realista:
 1. La **secuencia** inicial prepara las variables.
 2. El bucle **for** (repetitiva) recorre la lista de servicios.
 3. Cada vuelta del for usa un **if** (condicional) para decidir qué hacer.
-4. Una **función** (`comprobar_servicio`, que usa `return` para señalar éxito/fracaso, y `formatear_linea`, que usa `echo` capturado indirectamente al imprimir directamente el resultado)
+4. Una **función** (`comprobar_servicio`, que usa `return` para señalar éxito/fracaso, y `formatear_linea`, que usa `echo`{:.yercod} capturado indirectamente al imprimir directamente el resultado)
 5. Al final un **case** (otra estructura condicional) resume el resultado global.
 
 !!! question "Ejercicios del 91 al 100 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}" 
 
-### Depuración
-Bash incluye opciones que ayudan a detectar errores en un script sin necesidad de añadir `echo` por todos lados.
+#### Depuración
+Bash incluye opciones que ayudan a detectar errores en un script sin necesidad de añadir `echo`{:.yercod} por todos lados.
 
 !!! tip "`bash -n script.sh`{:.yercod} → verifica sintaxis sin ejecutar."
     Analiza el script en busca de errores de sintaxis **sin ejecutarlo**. Es como un "compilador" rápido: si hay un `fi`, `done` o comilla que falta, te lo dice al momento.
@@ -1032,7 +1049,7 @@ Todo archivo bajo control de Git pasa por **tres áreas** conceptuales:
 2. **Staging area** (área de preparación o índice): un espacio intermedio donde se colocan, con `git add`{: .yercod }, los cambios que se quieren incluir en el próximo commit.
 3. **Repositorio local**: el historial de commits ya confirmados, almacenado en la carpeta oculta `.git/`.
 
-> A esto se añade un cuarto elemento, el **repositorio remoto** (GitHub o GitLab), que sincroniza el historial local con una copia compartida a la que puede acceder el resto del equipo.
+A esto se añade un cuarto elemento, el **repositorio remoto** (GitHub o GitLab), que sincroniza el historial local con una copia compartida a la que puede acceder el resto del equipo.
 
 ![Flujo de trabajo de Git: working directory, staging area, repositorio local y remoto](../assets/img/05script/git-01-flujo.svg)
 
@@ -1042,7 +1059,7 @@ Es recomendable comenzar trabajando con la terminal aunque VSCode incluye una **
 
 Antes de comenzar comprobar la versión instalada con: `git -v`{: .yercod}. Después antes del primer commit, Git necesita saber quién eres (esta información queda registrada en cada commit que hagas):
 
-```bash
+```bash title="Bash"
 git config --global user.name "Tu Nombre"
 git config --global user.email "tu_correo@ejemplo.com"
 
@@ -1062,7 +1079,7 @@ Un **repositorio** en Git es una estructura que almacena el historial completo d
 | `git clone <url>` | Descarga una copia completa de un repositorio remoto existente, con todo su historial |
 | `git clone <url> <carpeta>` | Igual que el anterior, pero guardando el resultado en una carpeta con el nombre indicado |
 
-```bash
+```bash title="Bash"
 # Crear un repositorio desde cero en la carpeta actual
 git init
 
@@ -1071,20 +1088,14 @@ git clone https://github.com/usuario/proyecto.git
 ```
 
 ### Ciclo básico
-El ciclo básico de Git consta de tres pasos: 
+El ciclo básico de Git consta de tres pasos, que se repiten cada vez que se realiza un avance significativo en el proyecto.
 
-1. `git status`{:.yercod} para ver el estado de los archivos.
-2. `git add`{:.yercod} para preparar los cambios en el área de *staging*
-3. `git commit`{:.yercod} para guardarlos permanentemente en el historial con un mensaje descriptivo que documente la modificación realizada.
-
-> Este ciclo se repite cada vez que se realiza un avance significativo en el proyecto.
-
-| Comando | Acción |
-|---------|--------|
-| `git status` | Muestra estado actual de tu repositorio. Al ejecutarlo, Git te mostrará información sobre los archivos que han sido modificados, los que están en el área de preparación **(staging area)** listos para ser commiteados, y los archivos que aún no han sido añadidos. También te indicará si hay algún cambio que aún no se ha guardado en el repositorio, proporcionándote una visión clara de lo que ha ocurrido hasta el momento. |
-| `git add <archivo>` | Añadir archivos individuales al área de preparación, también conocida como staging area. Esto le indica a Git que deseas incluir esos archivos modificados en el siguiente commit. Es una forma de organizar qué cambios se registrarán, permitiendo un control más detallado sobre qué se guarda en cada momento. Si tienes varios archivos modificados pero solo deseas incluir algunos en el próximo commit, puedes añadirlos todos utilizando git add.|
-| `git add .` | Añade todos los archivos modificados al área de preparación. |
-| `git commit -m "mensaje"` | Este comando es utilizado para guardar los cambios en el repositorio. Al ejecutar git commit, Git toma todos los archivos que han sido añadidos al área de preparación mediante git add y los almacena en el historial del repositorio, creando un nuevo commit. El mensaje que proporcionas con -m debe ser una descripción breve pero clara de los cambios realizados. Este es un paso crucial en el proceso de control de versiones, ya que permite mantener un registro detallado de cada cambio en el proyecto. |
+| Paso | Comando | Acción |
+|:---:|---|---|
+| **1** | `git status` | Muestra estado actual de tu repositorio. Al ejecutarlo, Git te mostrará información sobre los archivos que han sido modificados, los que están en el área de preparación **(staging area)** listos para ser commiteados, y los archivos que aún no han sido añadidos. También te indicará si hay algún cambio que aún no se ha guardado en el repositorio, proporcionándote una visión clara de lo que ha ocurrido hasta el momento. |
+| **2** | `git add <archivo>` | Añadir archivos individuales al área de preparación, también conocida como staging area. Esto le indica a Git que deseas incluir esos archivos modificados en el siguiente commit. Es una forma de organizar qué cambios se registrarán, permitiendo un control más detallado sobre qué se guarda en cada momento. Si tienes varios archivos modificados pero solo deseas incluir algunos en el próximo commit, puedes añadirlos todos utilizando git add.|
+| **2** | `git add .` | Añade todos los archivos modificados al área de preparación. |
+| **3** | `git commit -m "mensaje"` | Este comando es utilizado para guardar los cambios en el repositorio. Al ejecutar git commit, Git toma todos los archivos que han sido añadidos al área de preparación mediante git add y los almacena en el historial del repositorio, creando un nuevo commit. El mensaje que proporcionas con -m debe ser una descripción breve pero clara de los cambios realizados. Este es un paso crucial en el proceso de control de versiones, ya que permite mantener un registro detallado de cada cambio en el proyecto. |
 
 !!! tip "Un buen **mensaje de commit** no describe *cómo* se ha programado, sino **por qué** era necesario el cambio"
       - Usa el **modo imperativo**: "Añade validación de entrada" en lugar de "Añadido" o "Añadiendo".
@@ -1098,15 +1109,14 @@ El ciclo básico de Git consta de tres pasos:
         | `cambios varios` | `Añade rotación de logs y elimina credenciales del script` |
         | `wip` | `Refactoriza la función de backup para aceptar rutas remotas` |
 
-
-```bash
+```bash title="Bash"
 git status
 git add script_backup.sh
 git commit -m "Añade script de copia de seguridad diaria"
 ```
 
 !!! warning "git add . añade también lo que no querías"
-    `git add .` es cómodo, pero añade indiscriminadamente todo lo que encuentre en la carpeta: archivos temporales, credenciales sueltas, carpetas de entornos virtuales... Antes de usarlo, revisa siempre `git status` y asegúrate de tener un `.gitignore` bien configurado.
+    `git add .`{:.yercod} es cómodo, pero añade indiscriminadamente todo lo que encuentre en la carpeta: archivos temporales, credenciales sueltas, carpetas de entornos virtuales... Antes de usarlo, revisa siempre `git status`{:.yercod} y asegúrate de tener un `.gitignore` bien configurado.
 
 !!! warning ".gitignore"
     No todos los archivos de una carpeta deben quedar bajo control de versiones: credenciales, entornos virtuales, archivos temporales o binarios generados no aportan valor al historial y solo lo ensucian. El fichero `.gitignore`, en la raíz del repositorio, lista patrones de archivos y carpetas que Git debe ignorar.
@@ -1185,16 +1195,16 @@ Pasos para resolverlo:
 
 1. Abrir el archivo en VSCode: la extensión de Git integrada resalta el conflicto y ofrece botones para "Aceptar cambio actual", "Aceptar cambio entrante" o "Aceptar ambos".
 2. Editar manualmente el archivo hasta dejar el contenido final correcto, eliminando las marcas `<<<<<<<`, `=======` y `>>>>>>>`.
-3. Marcar el conflicto como resuelto añadiéndolo al área de preparación: `git add archivo_en_conflicto.sh`.
-4. Completar la fusión con `git commit` (Git ya propone un mensaje por defecto para el commit de fusión).
+3. Marcar el conflicto como resuelto añadiéndolo al área de preparación: `git add archivo_en_conflicto.sh`{:.yercod}.
+4. Completar la fusión con `git commit`{:.yercod} (Git ya propone un mensaje por defecto para el commit de fusión).
 
 !!! tip "Los conflictos no son un error, son una pregunta"
-    Un conflicto de fusión no significa que algo se haya roto: significa que Git necesita que una persona decida entre dos cambios legítimos que no puede reconciliar por sí solo. Cuanto más pequeños y frecuentes sean los commits, y más se sincronice con `git pull` antes de empezar a trabajar, menos conflictos —y más sencillos— aparecerán.
+    Un conflicto de fusión no significa que algo se haya roto: significa que Git necesita que una persona decida entre dos cambios legítimos que no puede reconciliar por sí solo. Cuanto más pequeños y frecuentes sean los commits, y más se sincronice con `git pull`{:.yercod} antes de empezar a trabajar, menos conflictos —y más sencillos— aparecerán.
 
 ### Remotos
 Un **repositorio remoto** es una copia del proyecto alojada en un servidor externo, como GitHub o GitLab, que permite colaborar con otras personas, compartir el código y mantener una copia de seguridad fuera del equipo local. Facilita sincronizar cambios entre distintos colaboradores y dispositivos, centralizando el historial del proyecto.
 
-- **`origin`** es el nombre por defecto que Git asigna al repositorio remoto principal cuando se clona o se vincula un proyecto. No es una palabra reservada, sino una convención: al hacer `git clone`, Git crea automáticamente ese alias apuntando a la URL remota, facilitando comandos como `git push origin main` sin escribir la URL completa cada vez.
+- **`origin`** es el nombre por defecto que Git asigna al repositorio remoto principal cuando se clona o se vincula un proyecto. No es una palabra reservada, sino una convención: al hacer `git clone`{:.yercod}, Git crea automáticamente ese alias apuntando a la URL remota, facilitando comandos como `git push origin main`{:.yercod} sin escribir la URL completa cada vez.
 
 | Comando | Acción |
 |---|---|
@@ -1210,7 +1220,7 @@ Un **repositorio remoto** es una copia del proyecto alojada en un servidor exter
 ![Otigin](../assets/img/05script/git-03-origin.jpg)
 
 !!! warning "Cuidado con git push --force"
-    `git push --force` sobrescribe el historial remoto con el historial local, **incluso si eso hace desaparecer commits que ya habían subido otras personas**. Nunca debe usarse sobre una rama compartida sin avisar al equipo. La alternativa más segura es `git push --force-with-lease`, que aborta la operación si detecta que el remoto tiene commits que tu copia local no conoce todavía.
+    `git push --force`{:.yercod} sobrescribe el historial remoto con el historial local, **incluso si eso hace desaparecer commits que ya habían subido otras personas**. Nunca debe usarse sobre una rama compartida sin avisar al equipo. La alternativa más segura es `git push --force-with-lease`{:.yercod}, que aborta la operación si detecta que el remoto tiene commits que tu copia local no conoce todavía.
 
 ## 🐺 GitHub
 Plataforma de desarrollo colaborativo basada en la web que utiliza Git como sistema de control de versiones. Permite a los desarrolladores almacenar y gestionar proyectos de software, así como colaborar con otros usuarios. GitHub ofrece un entorno donde los usuarios pueden trabajar de manera conjunta en proyectos de código abierto y privado, facilitando la administración de versiones de código y el seguimiento de cambios realizados en el repositorio a lo largo del tiempo.
@@ -1237,7 +1247,7 @@ La **sincronización** entre un repositorio local y su contraparte en GitHub per
 #### Crear la cuenta
 Crear una cuenta en GitHub es un proceso sencillo que te permite acceder a la plataforma de control de versiones y almacenamiento de código en la nube. Para ello, basta con visitar [https://github.com](https://github.com){target="_blank"} y pulsar en "**Sign up**", donde deberás proporcionar un nombre de usuario único, un correo electrónico válido y una contraseña segura. Una vez completados estos datos, GitHub te guiará a través de la verificación de tu correo electrónico y la configuración inicial de tu perfil, incluyendo opciones como la visibilidad de tus repositorios y preferencias de notificación.
 
-### Clave SSH
+#### Clave SSH
 La autenticación SSH con GitHub te permite establecer una conexión segura entre tu máquina local y GitHub sin necesidad de introducir tu usuario y contraseña en cada operación. Esto se logra mediante un par de claves criptográficas, una privada que se guarda en tu equipo y una pública que se asocia a tu cuenta de GitHub.
 
 1. Para comenzar, primero verifica si ya tienes un par de claves SSH existente ejecutando el comando `ls -al ~/.ssh`{:.yercod}. Si en la salida aparecen archivos como `id_ed25519` y `id_ed25519.pub` significa que ya tienes una clave generada y podrías reutilizarla. En caso contrario, debes generar un nuevo par de claves con `ssh-keygen -t ed25519 -C "tuemail@example.com"`{:.yercod}. Este comando crea una clave segura y la asocia a tu correo electrónico de GitHub.
@@ -1253,7 +1263,7 @@ Partimos de la carpeta `nombrescript` del [Hola mundo](#hola-mundo), con Git ya 
 #### Repositorio local y primer commit
 Dentro de la carpeta `nombrescript`, desde la terminal integrada de VS Code, convertimos la carpeta en un repositorio Git y guardamos el primer commit con el ciclo básico:
 
-```bash
+```bash title="Bash"
 git init
 git status
 git add .
@@ -1268,13 +1278,13 @@ git commit -m "Añade script hola mundo"
 | `git commit -m "mensaje"` | Guarda los cambios preparados en el historial con un mensaje descriptivo. |
 
 #### Sincronizar con GitHub
-Cuando ya tienes un repositorio local (**con algún commit**) y deseas subirlo a GitHub, primero es necesario crear un repositorio vacío en GitHub. Esto se hace desde la plataforma web pulsando en **New repository**, eligiendo como nombre `nombrescript` y asegurándote de **no** añadir archivos como README, `.gitignore` o licencia si ya existen en tu proyecto local, para evitar conflictos. Una vez creado el repositorio en GitHub, obtienes la URL del mismo (opción **SSH**), esta se utiliza para enlazar tu repositorio local con el remoto mediante el comando `git remote add origin <URL-del-repositorio>`.
+Cuando ya tienes un repositorio local (**con algún commit**) y deseas subirlo a GitHub, primero es necesario crear un repositorio vacío en GitHub. Esto se hace desde la plataforma web pulsando en **New repository**, eligiendo como nombre `nombrescript` y asegurándote de **no** añadir archivos como README, `.gitignore` o licencia si ya existen en tu proyecto local, para evitar conflictos. Una vez creado el repositorio en GitHub, obtienes la URL del mismo (opción **SSH**), esta se utiliza para enlazar tu repositorio local con el remoto mediante el comando `git remote add origin <URL-del-repositorio>`{:.yercod}.
 
 ![Github](../assets/img/05script/git-07.jpg)
 
 A partir de este momento, asegúrate de que tu rama principal se llama `main` con `git branch -M main`{:.yercod} y sube el contenido con `git push -u origin main`{:.yercod}. Es recomendable usar `git push -u origin main`{:.yercod} la primera vez para establecer la relación entre la rama local y la remota. Después de eso, podrás usar simplemente `git push`{:.yercod} para actualizar los cambios.
 
-```bash
+```bash title="Bash"
 git remote add origin git@github.com:tu-usuario/nombrescript.git
 git branch -M main
 git push -u origin main
@@ -1287,7 +1297,7 @@ Recarga la página del repositorio en GitHub: debe aparecer `hola.sh`.
 #### A partir de ahora
 Cada vez que termines un script o un ejercicio en `nombrescript`, súbelo a tu cuenta de GitHub con el mismo ciclo:
 
-```bash
+```bash title="Bash"
 git status
 git add .
 git commit -m "Describe brevemente el cambio"
@@ -1306,23 +1316,29 @@ git push
 ### Colaborar
 Conjunto de prácticas y herramientas que permiten a los desarrolladores trabajar de manera conjunta y eficiente en un proyecto, gestionando versiones, contribuciones y revisiones de código de forma ordenada. GitHub, al ser una plataforma basada en Git, facilita la colaboración en proyectos a través de repositorios remotos y diversas funcionalidades como pull requests, branches y revisiones de código. **Procedimiento:**
 
-**1. Haz un "fork" del repositorio** 
->   Significa crear una copia del repositorio original bajo tu cuenta de GitHub. Esto te permite experimentar y hacer cambios en el código sin modificar el proyecto original. Es un paso necesario para contribuir a proyectos de código abierto donde no tienes permisos directos de escritura.
+**1. Haz un "fork" del repositorio**
 
-**2. Clona el fork en local** 
-> Una vez que has hecho un fork, el siguiente paso es clonar el repositorio a tu máquina local con el comando `git clone`{:.yercod}. Esto crea una copia exacta de tu repositorio en tu computadora, permitiéndote realizar cambios de manera local antes de enviarlos de vuelta a GitHub.
+Significa crear una copia del repositorio original bajo tu cuenta de GitHub. Esto te permite experimentar y hacer cambios en el código sin modificar el proyecto original. Es un paso necesario para contribuir a proyectos de código abierto donde no tienes permisos directos de escritura.
 
-**3. Realiza cambios, añade commits y sube los cambios con `git push`**
->Después de clonar el repositorio, puedes hacer cambios en el código. Una vez realizados los cambios, debes hacer un commit para guardarlos en tu repositorio local. Luego, subes esos cambios al repositorio remoto (tu fork) utilizando `git push`{:.yercod}. Esto permite que tus modificaciones estén disponibles en GitHub.
+**2. Clona el fork en local**
+
+Una vez que has hecho un fork, el siguiente paso es clonar el repositorio a tu máquina local con el comando `git clone`{:.yercod}. Esto crea una copia exacta de tu repositorio en tu computadora, permitiéndote realizar cambios de manera local antes de enviarlos de vuelta a GitHub.
+
+**3. Realiza cambios, añade commits y sube los cambios con `git push`{:.yercod}**
+
+Después de clonar el repositorio, puedes hacer cambios en el código. Una vez realizados los cambios, debes hacer un commit para guardarlos en tu repositorio local. Luego, subes esos cambios al repositorio remoto (tu fork) utilizando `git push`{:.yercod}. Esto permite que tus modificaciones estén disponibles en GitHub.
 
 **4. Sincroniza el fork si hay cambios en el repositorio original**
-> Si otros colaboradores han realizado cambios en el repositorio original después de hacer tu fork, es importante mantener tu fork actualizado. Esto se hace sincronizando tu fork con el repositorio original mediante comandos como `git fetch`{:.yercod} y `git merge`{:.yercod}, para que puedas integrar los cambios más recientes antes de enviar tu **pull request**.
+
+Si otros colaboradores han realizado cambios en el repositorio original después de hacer tu fork, es importante mantener tu fork actualizado. Esto se hace sincronizando tu fork con el repositorio original mediante comandos como `git fetch`{:.yercod} y `git merge`{:.yercod}, para que puedas integrar los cambios más recientes antes de enviar tu **pull request**.
 
 **5. Propón cambios mediante un "pull request"**
-> Una vez que hayas subido tus cambios a tu repositorio remoto, el siguiente paso es abrir un pull request (PR) en el repositorio original. Esto es una solicitud para que el propietario del repositorio revise tus cambios y los integre en el proyecto principal. El PR facilita la discusión y revisión del código propuesto.
+
+Una vez que hayas subido tus cambios a tu repositorio remoto, el siguiente paso es abrir un pull request (PR) en el repositorio original. Esto es una solicitud para que el propietario del repositorio revise tus cambios y los integre en el proyecto principal. El PR facilita la discusión y revisión del código propuesto.
 
 **6. El propietario del repositorio original revisará y aceptará los cambios**
-> El propietario o mantenedor del repositorio original revisará los cambios propuestos en el pull request. Si todo está correcto, lo fusionará con la rama principal del repositorio. Si es necesario, puede pedir modificaciones adicionales antes de aceptar el PR. Una vez aprobado, los cambios se incorporan oficialmente al proyecto.
+
+El propietario o mantenedor del repositorio original revisará los cambios propuestos en el pull request. Si todo está correcto, lo fusionará con la rama principal del repositorio. Si es necesario, puede pedir modificaciones adicionales antes de aceptar el PR. Una vez aprobado, los cambios se incorporan oficialmente al proyecto.
 
 #### Herramientas
 **GUI**
@@ -1338,11 +1354,8 @@ Servicio gratuito que permite crear y alojar sitios web directamente desde un re
 
 **Generadores de sitios estáticos compatibles**
 
-> **Hugo**: generador de sitios estáticos de código abierto que crea sitios web rápidos y eficientes a partir de contenido escrito en Markdown. Convierte esos archivos en páginas HTML completamente funcionales, destacando por su gran velocidad de compilación. Se usa habitualmente para blogs, documentación de proyectos y sitios personales, y se integra fácilmente con GitHub Pages, sin necesidad de servidores complejos: solo hay que generar los archivos estáticos y subirlos al repositorio.
-
----
-
-> **MkDocs**: generador de sitios estáticos escrito en Python, orientado específicamente a documentación técnica a partir de archivos Markdown. Es muy popular junto al tema **Material for MkDocs**, y también se despliega sin problemas en GitHub Pages.
+- **Hugo**: generador de sitios estáticos de código abierto que crea sitios web rápidos y eficientes a partir de contenido escrito en Markdown. Convierte esos archivos en páginas HTML completamente funcionales, destacando por su gran velocidad de compilación. Se usa habitualmente para blogs, documentación de proyectos y sitios personales, y se integra fácilmente con GitHub Pages, sin necesidad de servidores complejos: solo hay que generar los archivos estáticos y subirlos al repositorio.
+- **MkDocs**: generador de sitios estáticos escrito en Python, orientado específicamente a documentación técnica a partir de archivos Markdown. Es muy popular junto al tema **Material for MkDocs**, y también se despliega sin problemas en GitHub Pages.
 
 #### GitHub Actions
 Plataforma de integración y entrega continua (CI/CD) integrada directamente en GitHub que permite **automatizar** flujos de trabajo a partir de eventos del repositorio, como un `push`, un `pull request` o la creación de una nueva etiqueta. Cada flujo de trabajo se define mediante un archivo YAML ubicado en **`.github/workflows/`**, donde se especifican los eventos que lo activan (**`on`**) y la secuencia de tareas (**`jobs`**) que se ejecutan en máquinas virtuales proporcionadas por GitHub (runners).

@@ -197,9 +197,13 @@ Clase específica para negrita en Arial Negra y Mayúsculas
 }
 
 /*--------------------------------------------------------------------------------------------------------------------
-APUNTES ADD: índice de la derecha compacto, para que quepa entero en pantalla (los #### no se muestran en él)
+APUNTES ADD (página con el título marcado como .apuntes-add)
 --------------------------------------------------------------------------------------------------------------------*/
+/* Índice de la derecha: cabe entero en pantalla (los #### no se muestran en él) */
 @media screen and (min-width: 60em) {
+  .md-main:has(h1.apuntes-add) .md-sidebar--secondary {
+    padding: .4rem 0;
+  }
   .md-main:has(h1.apuntes-add) .md-sidebar--secondary .md-nav__list .md-nav__list .md-nav {
     display: none;
   }
@@ -207,9 +211,73 @@ APUNTES ADD: índice de la derecha compacto, para que quepa entero en pantalla (
     padding-top: .2rem;
   }
   .md-main:has(h1.apuntes-add) .md-sidebar--secondary .md-nav__link {
-    margin-top: .05em;
-    font-size: .6rem;
-    line-height: 1.25;
+    margin-top: 0;
+    font-size: .7rem;
+    line-height: 1.21;
     white-space: nowrap;
   }
 }
+
+/* Bloques de código con aspecto de terminal */
+.md-typeset:has(h1.apuntes-add) .highlight {
+  margin: 1.2rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .4);
+}
+.md-typeset:has(h1.apuntes-add) .highlight span.filename {
+  display: block;
+  margin: 0;
+  padding: .45rem .9rem;
+  border: 0;
+  border-radius: 0;
+  background: #333;
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 400;
+}
+.md-typeset:has(h1.apuntes-add) .highlight span.filename::before {
+  content: ">_";
+  margin-right: .5rem;
+  padding: 0 .25rem;
+  border-radius: 3px;
+  background: #2671be;
+  color: #fff;
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
+.md-typeset:has(h1.apuntes-add) .highlight pre {
+  margin: 0;
+  padding: .8rem 1rem;
+  border-left: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #0c0c0c;
+}
+.md-typeset:has(h1.apuntes-add) .highlight pre code {
+  background: transparent;
+  color: #f2f2f2;
+  font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, 'JetBrains Mono', monospace;
+}
+.md-typeset:has(h1.apuntes-add) .highlight code span { color: #f2f2f2; }
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.k, .kc, .kd, .kr) { color: #c586c0; }
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.nb, .nf, .nc, .nt) { color: #f9f1a5; }
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.nv, .vi, .vg, .nn) { color: #61d6d6; }
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.s, .s1, .s2, .sb, .si, .l) { color: #e59866; }
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.m, .mi, .mf, .mh) { color: #b5cea8; }
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.c, .c1, .cm, .cs, .cp, .ch) { color: #16c60c; }
+
+/* Comandos dentro de las tablas: mismo aspecto que la clase yercod */
+.md-typeset:has(h1.apuntes-add) td code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #383838;
+  color: #00e676;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  line-height: 1.9;
+  white-space: nowrap;
+}
+
+/* Desplegables de comandos: tabla sin la fila de títulos */
+.md-typeset details.comandos thead { display: none; }
+.md-typeset details.comandos tr:first-child td { border-top: 0; }
