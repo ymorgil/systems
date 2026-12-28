@@ -199,23 +199,18 @@ Clase específica para negrita en Arial Negra y Mayúsculas
 /*--------------------------------------------------------------------------------------------------------------------
 APUNTES ADD (página con el título marcado como .apuntes-add)
 --------------------------------------------------------------------------------------------------------------------*/
-/* Índice de la derecha: cabe entero en pantalla (los #### no se muestran en él) */
-@media screen and (min-width: 60em) {
-  .md-main:has(h1.apuntes-add) .md-sidebar--secondary {
-    padding: .4rem 0;
-  }
-  .md-main:has(h1.apuntes-add) .md-sidebar--secondary .md-nav__list .md-nav__list .md-nav {
-    display: none;
-  }
-  .md-main:has(h1.apuntes-add) .md-sidebar--secondary [data-md-component="toc"] {
-    padding-top: .2rem;
-  }
-  .md-main:has(h1.apuntes-add) .md-sidebar--secondary .md-nav__link {
-    margin-top: 0;
-    font-size: .7rem;
-    line-height: 1.21;
-    white-space: nowrap;
-  }
+/* Índice de la derecha: como en el resto de páginas, pero sin los #### */
+.md-main:has(h1.apuntes-add) .md-sidebar--secondary .md-nav__list .md-nav__list .md-nav {
+  display: none;
+}
+
+.md-main:has(h1.apuntes-add) .md-sidebar--secondary { padding: .6rem 0; }
+
+/* Pasos: negrita, mayúsculas y subrayado */
+.md-typeset strong.paso {
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 /* Bloques de código con aspecto de terminal */
@@ -236,7 +231,7 @@ APUNTES ADD (página con el título marcado como .apuntes-add)
   font-size: .62rem;
   font-weight: 400;
 }
-.md-typeset:has(h1.apuntes-add) .highlight span.filename::before {
+.md-typeset:has(h1.apuntes-add) .language-powershell span.filename::before {
   content: ">_";
   margin-right: .5rem;
   padding: 0 .25rem;
@@ -281,3 +276,14 @@ APUNTES ADD (página con el título marcado como .apuntes-add)
 /* Desplegables de comandos: tabla sin la fila de títulos */
 .md-typeset details.comandos thead { display: none; }
 .md-typeset details.comandos tr:first-child td { border-top: 0; }
+
+/* Comodines: mismo desplegable en naranja */
+.md-typeset details.comodines { border-color: #ef6c00; }
+.md-typeset details.comodines > summary { background-color: rgba(239, 108, 0, .12); }
+.md-typeset details.comodines > summary::before { background-color: #ef6c00; }
+.md-typeset details.comodines > summary::after { color: #ef6c00; }
+
+/* Colores del ejemplo de Markdown */
+.md-typeset:has(h1.apuntes-add) .highlight code :is(.gh, .gu) { color: #61d6d6; font-weight: 700; }
+.md-typeset:has(h1.apuntes-add) .highlight code .gs { color: #f9f1a5; font-weight: 700; }
+.md-typeset:has(h1.apuntes-add) .highlight code .ge { color: #f9f1a5; font-style: italic; }

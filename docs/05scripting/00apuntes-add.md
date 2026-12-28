@@ -1,5 +1,5 @@
 # 📘 Apuntes ADD { .apuntes-add }
-Apuntes de la **unidad de trabajo 7 (UT07)** del módulo ADD, dedicada al scripting en **Bash**.
+Apuntes de la **unidad de trabajo 7 (UT07)** del módulo ADD, dedicada al scripting en **Bash**. Un administrador de sistemas repite cada día muchas tareas: crear usuarios, hacer copias de seguridad, revisar servicios o consultar registros. Un script permite escribirlas una sola vez y ejecutarlas siempre que haga falta, con menos errores y en menos tiempo. En esta página preparamos primero el equipo, con Linux dentro de Windows y un editor de código. Después aprendemos a programar en Bash, desde los comandos básicos hasta las funciones. Por último, guardamos y compartimos el trabajo con Git y GitHub, y lo documentamos con Markdown, igual que se hace en una empresa.
 
 ## 📦 winget
 **`winget`** (*Windows Package Manager*) es el gestor de paquetes preinstalado en Windows, que evita tener que descargar e instalar software individualmente desde múltiples sitios web. Funciona igual que `apt` en Ubuntu: en lugar de buscar una web, descargar un instalador y pulsar *Siguiente* varias veces, se instala un programa con un único comando desde **PowerShell**.
@@ -51,14 +51,14 @@ No hay que comprar licencias ni descargar imágenes de discos complicadas. Con u
     - Permisos de administrador en el equipo.
     - La **virtualización** activada en la BIOS/UEFI (Intel VT-x o AMD-V). Sin ella WSL 2 no arranca.
 
-**👉 Paso 1 — Activar características de Windows**
+**Paso 1 — Activar características de Windows**{: .paso }
 
 - Plataforma de máquina virtual
 - Subsistema de Windows para Linux
 
 ![Activación de características de Windows](../assets/img/03cont/con-03.png)
 
-**👉 Paso 2 — Instalación de WSL + Ubuntu 26.04**
+**Paso 2 — Instalación de WSL + Ubuntu 26.04**{: .paso }
 
 La distribución que usaremos es **Ubuntu 26.04 LTS** (*Resolute Raccoon*), la versión con soporte extendido más reciente de Canonical. En WSL su nombre es `Ubuntu-26.04`. Abrir **PowerShell** como administrador y ejecutar:
 
@@ -78,7 +78,7 @@ wsl --install -d Ubuntu-26.04   # Instalar Ubuntu 26.04
 !!! warning "Si `Ubuntu-26.04` no aparece en la lista"
     Si `wsl --list --online`{:.yercod} no muestra `Ubuntu-26.04` o la instalación responde *Invalid distribution name*, ejecuta antes `wsl --update`{:.yercod} y vuelve a probar. Como alternativa, puedes instalar **Ubuntu** desde la **Microsoft Store** o descargar la imagen `.wsl` desde [ubuntu.com/download/wsl](https://ubuntu.com/download/wsl){:target="_blank"} y abrirla con doble clic.
 
-**👉 Paso 3 — Terminal de Windows**
+**Paso 3 — Terminal de Windows**{: .paso }
 
 La **Terminal de Windows** es una herramienta «todo en uno» disponible de forma gratuita en la Microsoft Store (en Windows 11 ya viene instalada). Una vez instalada, basta con buscarla en el menú Inicio para ejecutarla. También se puede instalar con winget:
 
@@ -115,7 +115,6 @@ Comandos útiles de WSL desde PowerShell:
 ## 📟 VS Code
 **Visual Studio Code** es un editor de código gratuito y multiplataforma (Windows, Linux, macOS) desarrollado por Microsoft. A diferencia de un IDE pesado como Visual Studio o IntelliJ, VSCode nace como un editor ligero que se convierte en un entorno de desarrollo completo mediante **extensiones**: la base del programa es la misma para todo el mundo, y cada perfil (desarrollador web, científico de datos, administrador de sistemas) lo adapta instalando el conjunto de extensiones que necesita.
 
-### Primeros pasos
 - **Windows**: se descarga el instalador desde [code.visualstudio.com](https://code.visualstudio.com/){:target="_blank"} o se instala con el gestor de paquetes `winget install Microsoft.VisualStudioCode`{: .yercod }.
 - **Linux (Debian/Ubuntu)**: `sudo apt install code`{: .yercod } tras añadir el repositorio oficial de Microsoft, o descargando el paquete `.deb` directamente.
 
@@ -134,14 +133,16 @@ Al abrir VSCode por primera vez conviene familiarizarse con las zonas principale
 
 ![Anatomía de la ventana de Visual Studio Code: barra de actividad, explorador, editor, terminal y extensiones](../assets/img/05script/vscode-02.png){width="1000"}
 
-#### Terminal integrada
+**Terminal integrada**
+
 La terminal integrada de VSCode (`Ctrl+Ñ`) es tan importante como el editor: permite ejecutar scripts, comandos de Git o herramientas de línea de comandos sin salir de la ventana del editor.
 
 - Se puede elegir el intérprete por defecto (Bash, PowerShell, WSL, Git Bash) desde el desplegable de la propia terminal o desde la paleta de comandos.
 - Se pueden abrir **varias terminales en paralelo** (por ejemplo, una con Bash para lanzar el script y otra con `tail -f` para vigilar un log), organizadas en pestañas o divididas en paneles.
 - El terminal hereda el directorio de trabajo del proyecto abierto, evitando tener que navegar con `cd` cada vez que se abre una ventana nueva.
 
-#### Proyectos y carpetas
+**Proyectos y carpetas**
+
 VSCode organiza el trabajo en torno a **carpetas**, no en torno a archivos sueltos ni a proyectos con configuración propietaria como otros IDEs:
 
 - **Abrir una carpeta**: `Archivo → Abrir carpeta...` o, desde la terminal, situarse en el directorio deseado y ejecutar `code .`{: .yercod }. Todo lo que haya dentro de esa carpeta —incluida una posible carpeta `.git`— pasa a formar parte del "espacio de trabajo".
@@ -159,22 +160,22 @@ VSCode organiza el trabajo en torno a **carpetas**, no en torno a archivos suelt
     | `Ctrl+Mayús+E` | Ir al explorador de archivos |
     | `Ctrl+Mayús+G` | Ir al panel de control de código fuente (Git) |
 
-#### Extensiones
-La potencia real de VSCode aparece al instalar extensiones orientadas al perfil de administración de sistemas. Se instalan desde el icono de piezas de puzzle de la barra de actividad, o con el comando `code --install-extension <id>`{: .yercod } desde la terminal.
+??? tip "Extensiones"
+    La potencia real de VSCode aparece al instalar extensiones orientadas al perfil de administración de sistemas. Se instalan desde el icono de piezas de puzzle de la barra de actividad, o con el comando `code --install-extension <id>`{: .yercod } desde la terminal.
 
-| Extensión | Autor | Para qué sirve |
-|---|---|---|
-| **WSL** (Remote - WSL) | Microsoft | Conecta VS Code a la Ubuntu de WSL: editamos en Windows y ejecutamos en Linux. **Imprescindible para esta página** |
-| **Remote - SSH** | Microsoft | Conectarse y editar archivos directamente en un servidor remoto por SSH, como si fuera una carpeta local |
-| **Python** | Microsoft | Autocompletado, linting, depuración y ejecución de scripts Python |
-| **PowerShell** | Microsoft | Resaltado de sintaxis, depuración y IntelliSense para scripts `.ps1` |
-| **Docker** | Microsoft | Gestión de imágenes, contenedores y ficheros `Dockerfile`/`docker-compose.yml` |
-| **YAML** | Red Hat | Validación y autocompletado para ficheros de configuración (Ansible, Kubernetes, mkdocs.yml) |
-| **Markdown All in One** | Yu Zhang | Vista previa, atajos y generación automática de índices para documentación en Markdown |
-| **Material Icon Theme** | Philipp Kief | Iconos distintivos por tipo de archivo, útil para localizar rápido en árboles de proyecto grandes |
-| **ShellCheck** | Timon Wong | Analiza scripts de Bash y avisa de errores y malas prácticas antes de ejecutarlos |
+    | Extensión | Autor | Para qué sirve |
+    |---|---|---|
+    | **WSL** (Remote - WSL) | Microsoft | Conecta VS Code a la Ubuntu de WSL: editamos en Windows y ejecutamos en Linux. **Imprescindible para esta página** |
+    | **Remote - SSH** | Microsoft | Conectarse y editar archivos directamente en un servidor remoto por SSH, como si fuera una carpeta local |
+    | **Python** | Microsoft | Autocompletado, linting, depuración y ejecución de scripts Python |
+    | **PowerShell** | Microsoft | Resaltado de sintaxis, depuración y IntelliSense para scripts `.ps1` |
+    | **Docker** | Microsoft | Gestión de imágenes, contenedores y ficheros `Dockerfile`/`docker-compose.yml` |
+    | **YAML** | Red Hat | Validación y autocompletado para ficheros de configuración (Ansible, Kubernetes, mkdocs.yml) |
+    | **Markdown All in One** | Yu Zhang | Vista previa, atajos y generación automática de índices para documentación en Markdown |
+    | **Material Icon Theme** | Philipp Kief | Iconos distintivos por tipo de archivo, útil para localizar rápido en árboles de proyecto grandes |
+    | **ShellCheck** | Timon Wong | Analiza scripts de Bash y avisa de errores y malas prácticas antes de ejecutarlos |
 
-### 👋 Hola mundo
+### Hola mundo
 Trabajar desde Ubuntu dentro de WSL permite utilizar herramientas Linux reales y ejecutar los scripts en un entorno similar a producción.
 
 1. Abrir Ubuntu (WSL) en la **Terminal de Windows**, crear el directorio **nombrescript** (directorio de trabajo del módulo) y, una vez ubicados en él, abrir el Visual Studio Code en dicha ubicación. Esto abre el Visual Studio Code, lo conecta automáticamente con WSL y permite trabajar como si estuvieras en Linux real.
@@ -212,7 +213,7 @@ Trabajar desde Ubuntu dentro de WSL permite utilizar herramientas Linux reales y
 !!! note "¿Qué es `#!/bin/bash`?"
     La primera línea se llama **shebang** e indica al sistema qué intérprete debe ejecutar el script. El `chmod +x`{:.yercod} lo marca como ejecutable y `./` le dice a Bash que lo busque en la carpeta actual.
 
-## 🖥️ Scripting en Bash
+## Scripting en Bash
 El **scripting** consiste en la creación y ejecución de secuencias de comandos que automatizan tareas, estos  suelen estar escritos en lenguajes de alto nivel como Python, Ruby, Perl, JavaScript o Shell, y permiten agilizar procesos repetitivos. Son fáciles de aprender y usar, se escriben dinámicamente sin necesidad de un archivo de punto de entrada y se pueden ejecutar directamente en una terminal. 
 
 **Características**
@@ -222,110 +223,129 @@ El **scripting** consiste en la creación y ejecución de secuencias de comandos
 - **Usabilidad**: Es ampliamente utilizado en servidores para administrar sistemas y realizar tareas de mantenimiento.
 
 ### Comandos
-Pulsa en cada grupo para ver sus comandos.
+Pulsa en cada grupo para ver sus comandos. El último, en naranja, son los comodines.
 
 ??? example comandos "Navegación de directorios"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `pwd` | Muestra la ruta actual | |
-    | `ls` | Lista los archivos y carpetas en el directorio actual<br>Lista con detalles <br>Muestra archivos ocultos| `ls`<br>`ls -l` <br>`ls -a` |
-    | `cd` | Cambia al directorio especificado <br> Retrocede un nivel en el árbol de directorios <br> Cambia al directorio principal del usuario | `cd /var/www` <br> `cd ..`<br>`cd ~` |
+    | Comando | Qué hace |
+    |---|---|
+    | `pwd` | Muestra la ruta actual |
+    | `ls` | Lista los archivos y carpetas del directorio actual |
+    | `ls -l` | Lista con detalles |
+    | `ls -a` | Muestra también los archivos ocultos |
+    | `cd /var/www` | Cambia al directorio indicado |
+    | `cd ..` | Sube un nivel en el árbol de directorios |
+    | `cd ~` | Va al directorio principal del usuario |
 
 ??? example comandos "Gestión de archivos y directorios"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `touch <archivo>` | Crea un archivo vacío | `touch notas.txt` |
-    | `mkdir <directorio>` | Crea un nuevo directorio | `mkdir proyectos` |
-    | `rm` | Elimina un archivo <br> Elimina un directorio y su contenido recursivamente | `rm archivo.txt`<br> `rm -r carpeta_vieja`|
-    | `cp <origen> <destino>` | Copia archivos o directorios | `cp notas.txt copia_notas.txt` |
-    | `mv <origen> <destino>` | Mueve o renombra archivos o directorios | `mv documento.txt /tmp/` |
+    | Comando | Qué hace |
+    |---|---|
+    | `touch notas.txt` | Crea un archivo vacío |
+    | `mkdir proyectos` | Crea un directorio |
+    | `rm archivo.txt` | Elimina un archivo |
+    | `rm -r carpeta_vieja` | Elimina un directorio y todo su contenido |
+    | `cp notas.txt copia_notas.txt` | Copia un archivo |
+    | `mv documento.txt /tmp/` | Mueve un archivo; también sirve para cambiarle el nombre |
 
 ??? example comandos "Visualización y edición de archivos"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `cat <archivo>` | Muestra el contenido completo de un archivo | `cat /etc/hosts` |
-    | `head <archivo>` | Muestra las primeras 10 líneas de un archivo | `head -n 5 log.txt` |
-    | `tail <archivo>` | Muestra las últimas 10 líneas de un archivo | `tail -f /var/log/syslog` |
-    | `nano <archivo>` | Edita el archivo usando el editor de texto `nano` | `nano config.json` |
+    | Comando | Qué hace |
+    |---|---|
+    | `cat /etc/hosts` | Muestra el contenido completo de un archivo |
+    | `head -n 5 log.txt` | Muestra las 5 primeras líneas (sin `-n`, las 10 primeras) |
+    | `tail -n 5 log.txt` | Muestra las 5 últimas líneas (sin `-n`, las 10 últimas) |
+    | `tail -f /var/log/syslog` | Muestra las últimas líneas y sigue mostrando las nuevas |
+    | `nano config.json` | Edita el archivo con el editor `nano` |
 
 ??? example comandos "Redirección y pipes"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `>` | Redirecciona la salida a un archivo (sobrescribiendo) | `echo "Hello" > archivo.txt` |
-    | `>>` | Redirecciona la salida y la añade al final del archivo | `echo "Nueva línea" >> archivo.txt` |
-    | `<` | Toma la entrada desde un archivo | `sort < lista.txt` |
-    | `|` | Pasa la salida de un comando como entrada de otro | `cat archivo.txt | grep "texto"` |
+    | Comando | Qué hace |
+    |---|---|
+    | `echo "Hello" > archivo.txt` | Guarda la salida en un archivo y borra lo que tenía |
+    | `echo "Nueva línea" >> archivo.txt` | Añade la salida al final del archivo |
+    | `sort < lista.txt` | Toma la entrada desde un archivo |
+    | `cat archivo.txt | grep "texto"` | Pasa la salida de un comando como entrada de otro |
 
 ??? example comandos "Búsqueda"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `grep <texto> <archivo>` | Busca texto específico dentro de un archivo <br> Búsqueda sin distinguir mayúsculas/minúsculas| `grep "ERROR" app.log`<br> `grep -i "texto" archivo.txt` |
-    | `find <directorio> -name <nombre>` | Busca archivos o directorios por nombre | `find . -name "*.pdf"` |
+    | Comando | Qué hace |
+    |---|---|
+    | `grep "ERROR" app.log` | Busca un texto dentro de un archivo |
+    | `grep -i "texto" archivo.txt` | Busca sin distinguir mayúsculas y minúsculas |
+    | `find . -name "*.pdf"` | Busca archivos o directorios por nombre |
 
 ??? example comandos "Procesamiento de texto"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `awk` | Procesamiento y análisis de texto en función de patrones | `awk '{print $1}' archivo.txt`<br>`awk '/patrón/ {print $0}' archivo.txt`<br>`awk -F , '{print $2}' archivo.csv` |
-    | `cut` | Extrae secciones de cada línea de un archivo o entrada estándar | `cut -d: -f1 /etc/passwd`<br>`cut -c1-5 archivo.txt`<br>`cut -f2 archivo.txt` |
-    | `sed` | Editor de flujo para realizar sustituciones y manipulaciones de texto | `sed 's/patrón/nuevo_texto/g' archivo.txt`<br>`sed -n '2,4p' archivo.txt`<br>`sed '/^$/d' archivo.txt` |
+    | Comando | Qué hace |
+    |---|---|
+    | `awk '{print $1}' archivo.txt` | Muestra la primera columna |
+    | `awk '/patrón/ {print $0}' archivo.txt` | Muestra las líneas que contienen el patrón |
+    | `awk -F , '{print $2}' archivo.csv` | Muestra la segunda columna, separando por comas |
+    | `cut -d: -f1 /etc/passwd` | Extrae el primer campo, separando por `:` |
+    | `cut -c1-5 archivo.txt` | Extrae los 5 primeros caracteres de cada línea |
+    | `cut -f2 archivo.txt` | Extrae el segundo campo, separando por tabuladores |
+    | `sed 's/patrón/nuevo_texto/g' archivo.txt` | Sustituye un texto por otro en la salida |
+    | `sed -n '2,4p' archivo.txt` | Muestra solo las líneas 2 a 4 |
+    | `sed '/^$/d' archivo.txt` | Quita las líneas vacías de la salida |
 
 ??? example comandos "Alias"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `alias nombre='comando'` | Crea un alias para un comando | `alias ll='ls -la'` |
-    | `unalias nombre` | Elimina un alias existente | `unalias ll` |
+    | Comando | Qué hace |
+    |---|---|
+    | `alias ll='ls -la'` | Crea un alias para un comando |
+    | `unalias ll` | Elimina un alias |
 
 ??? example comandos "Comandos útiles"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `echo <texto>` | Muestra un texto en la terminal | `echo "Hola mundo"` |
-    | `date` | Muestra la fecha y hora actual | |
-    | `clear` | Limpia la pantalla de la terminal | |
-    | `history` | Muestra el historial de comandos ejecutados | |
-    | `whoami` | Muestra el usuario actual en la sesión | |
-    | `uname -a` | Muestra información detallada del sistema | |
-    | `df -h` | Muestra el uso de espacio en disco de forma legible | |
-    | `du -h <archivo/directorio>` | Muestra el tamaño de un archivo o directorio | `du -h /var/log` |
-    | `uptime` | Muestra el tiempo que el sistema ha estado activo | |
+    | Comando | Qué hace |
+    |---|---|
+    | `echo "Hola mundo"` | Muestra un texto en la terminal |
+    | `date` | Muestra la fecha y la hora |
+    | `clear` | Limpia la pantalla |
+    | `history` | Muestra el historial de comandos |
+    | `whoami` | Muestra el usuario actual |
+    | `uname -a` | Muestra información del sistema |
+    | `df -h` | Muestra el espacio en disco de forma legible |
+    | `du -h /var/log` | Muestra el tamaño de un directorio |
+    | `uptime` | Muestra cuánto tiempo lleva encendido el sistema |
 
 ??? example comandos "Permisos"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `chmod <permisos> <archivo>` | Cambia los permisos de acceso de un archivo | `chmod 755 script.sh`<br>`chmod +x script.sh`<br>`chmod -r archivo.txt` |
-    | `chown <usuario>:<grupo> <archivo>` | Cambia el propietario y/o grupo de un archivo o directorio | `chown usuario archivo.txt`<br>`chown usuario:grupo archivo.txt`<br>`chown -R usuario:grupo /var/www` |
-    | `chgrp <grupo> <archivo>` | Cambia el grupo al que pertenece un archivo o directorio | `chgrp grupo archivo.txt`<br>`chgrp -R grupo /directorio` |
-    | `umask <máscara>` | Establece los permisos por defecto para nuevos archivos/directorios | `umask 022`<br>`umask 077` |
+    | Comando | Qué hace |
+    |---|---|
+    | `chmod 755 script.sh` | Da todos los permisos al propietario, y lectura y ejecución al resto |
+    | `chmod +x script.sh` | Añade el permiso de ejecución |
+    | `chmod -r archivo.txt` | Quita el permiso de lectura |
+    | `chown usuario archivo.txt` | Cambia el propietario |
+    | `chown usuario:grupo archivo.txt` | Cambia el propietario y el grupo |
+    | `chown -R usuario:grupo /var/www` | Cambia el propietario y el grupo de todo el directorio |
+    | `chgrp grupo archivo.txt` | Cambia el grupo |
+    | `chgrp -R grupo /directorio` | Cambia el grupo de todo el directorio |
+    | `umask 022` | Los archivos nuevos los modifica solo su propietario |
+    | `umask 077` | Los archivos nuevos solo son accesibles para su propietario |
 
 ??? example comandos "Redes"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `ping <dirección>` | Prueba la conectividad de red con un host | `ping google.com` |
-    | `ifconfig` | Muestra la configuración de red (sistemas legados) | |
-    | `ip addr` | Muestra la configuración de red en sistemas modernos | |
-    | `curl <URL>` | Realiza solicitudes HTTP y descarga contenido | `curl https://api.example.com` |
-    | `wget <URL>` | Descarga archivos directamente desde Internet | `wget https://example.com/file.zip` |
-    | `ssh usuario@host` | Inicia una conexión remota segura por SSH | `ssh root@192.168.1.1` |
-    | `scp <origen> <destino>` | Copia archivos de forma segura entre hosts | `scp foto.jpg usuario@servidor:/ruta/` |
-    | `netstat -tuln` | Muestra las conexiones de red activas y puertos en uso | |
+    | Comando | Qué hace |
+    |---|---|
+    | `ping google.com` | Prueba la conexión con un equipo |
+    | `ifconfig` | Muestra la configuración de red (sistemas antiguos) |
+    | `ip addr` | Muestra la configuración de red (sistemas modernos) |
+    | `curl https://api.example.com` | Hace una petición HTTP y muestra la respuesta |
+    | `wget https://example.com/file.zip` | Descarga un archivo de Internet |
+    | `ssh root@192.168.1.1` | Abre una conexión remota segura |
+    | `scp foto.jpg usuario@servidor:/ruta/` | Copia un archivo a otro equipo de forma segura |
+    | `netstat -tuln` | Muestra los puertos en escucha |
 
 ??? example comandos "Gestión de procesos"
-    | Comando | Qué hace | Ejemplo |
-    |---|---|---|
-    | `ps` | Muestra los procesos en ejecución | `ps aux` |
-    | `top` | Muestra una lista dinámica y en tiempo real de los procesos | |
-    | `kill <PID>` | Termina un proceso utilizando su ID de proceso (PID) | `kill 1234` |
-    | `killall <nombre>` | Termina todos los procesos asociados a ese nombre | `killall firefox` |
+    | Comando | Qué hace |
+    |---|---|
+    | `ps aux` | Muestra los procesos en ejecución |
+    | `top` | Muestra los procesos en tiempo real |
+    | `kill 1234` | Termina el proceso con ese PID |
+    | `killall firefox` | Termina todos los procesos con ese nombre |
 
-#### Wildcards
-| Comodín | Significado                                 | Ejemplo             | Coincidencias típicas             |
-|---------|---------------------------------------------|---------------------|-----------------------------------|
-| `*`     | Cualquier cantidad de caracteres (incluido ninguno) | `*.txt`             | `nota.txt`, `resumen.txt`, etc.   |
-| `?`     | Un solo carácter (cualquiera)               | `archivo?.log`      | `archivo1.log`, `archivoA.log`    |
-| `[abc]` | Un solo carácter que sea `a`, `b` o `c`     | `file[123].txt`     | `file1.txt`, `file2.txt`, etc.    |
-| `[a-z]` | Un solo carácter en ese rango               | `letra[a-z].sh`     | `letraa.sh`, `letrab.sh`, etc.    |
-| `[!abc]` o `[^abc]` | Cualquier carácter excepto `a`, `b` o `c` | `file[!0-9].txt`     | `filea.txt`, `file_.txt`, etc.    |
-| `{uno,dos}` | Expansión de lista, separado por comas  | `echo {uno,dos}`    | `uno dos` (expande ambas opciones)|
-| `{1..3}` | Expansión de rango numérico o alfabético   | `file{1..3}.txt`    | `file1.txt`, `file2.txt`, `file3.txt` |
+??? example comandos comodines "Wildcards (comodines)"
+    | Ejemplo | Significado y coincidencias |
+    |---|---|
+    | `*.txt` | Cualquier cantidad de caracteres, incluso ninguno: `nota.txt`, `resumen.txt` |
+    | `archivo?.log` | Un solo carácter cualquiera: `archivo1.log`, `archivoA.log` |
+    | `file[123].txt` | Un carácter de la lista: `file1.txt`, `file2.txt`, `file3.txt` |
+    | `letra[a-z].sh` | Un carácter del rango: `letraa.sh`, `letrab.sh` |
+    | `file[!0-9].txt` | Un carácter que **no** esté en la lista (también `[^0-9]`): `filea.txt`, `file_.txt` |
+    | `echo {uno,dos}` | Expande una lista separada por comas: `uno dos` |
+    | `file{1..3}.txt` | Expande un rango de números o letras: `file1.txt`, `file2.txt`, `file3.txt` |
 
 ### Sintaxis básica
 En **GNU/Linux**, los scripts suelen tener extensiones como .bash o **.sh** (no obligatorias), y es importante incluir la primera línea `#!/bin/bash`{:.yercod} para que funcionen correctamente. 
@@ -339,7 +359,7 @@ En **GNU/Linux**, los scripts suelen tener extensiones como .bash o **.sh** (no 
 
 1. Abrir editor de texto.  
 2. Escribir el código (incluir `#!/bin/bash`).  
-3. Guardar el archivo con extención .sh. 
+3. Guardar el archivo con extensión .sh. 
 4. Dar permisos de ejecución (`chmod +x script.sh`{:.yercod}).  
 5. Ejecutarlo. `bash script.sh `{:.yercod} 
 
@@ -390,7 +410,7 @@ unset nombre            #Eliminar variable
     |![comillas](../assets/img/05script/bash-01.png)|![comillas](../assets/img/05script/bash-02.png)|
 
 #### Operadores habituales
-| **Operadores aritméticos** | **Operadores lógicos** | **Operadores sobre ficheros** | **Prioridad de operadores**{:.yerbold} |
+| **Operadores aritméticos** | **Operadores lógicos** | **Operadores sobre ficheros** | **Prioridad de operadores** |
 |-----------------------------|------------------------|-------------------------------|------------------------------|
 | `+` Suma                   | `-lt` (<) menor que        | `-e` existe el fichero o directorio | `()`                         |
 | `-` Resta                  | `-gt` (>) mayor que        | `-f` existe y no es directorio| `++ --`                      |
@@ -402,7 +422,7 @@ unset nombre            #Eliminar variable
 | `++` Incremento            | `-z` null              |                               | `||`                         |
 | `--` Decremento            |                        |                               | `=`                          |
 
-### ⌨️ echo y read
+### echo y read
 Un script se comunica con el usuario de dos formas: **escribe** en pantalla con `echo`{:.yercod} y **lee** lo que se teclea con `read`{:.yercod}. En otros lenguajes estas órdenes se llaman *write* y *read*; en Bash, para escribir se usa `echo`{:.yercod}.
 
 #### Escribir con echo
@@ -464,20 +484,20 @@ Tu contraseña tiene 6 caracteres.
 
 !!! question "Ejercicio 3 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}"
 
-### Estructuras
-Un script de Bash no es más que una lista de comandos guardada en un archivo, pero lo que convierte esa lista en un **programa** capaz de tomar decisiones y adaptarse a distintas situaciones son sus **estructuras de control**. Este apartado las presenta separadas por tipo —secuenciales, condicionales, repetitivas y funciones— porque cada una resuelve un problema distinto y conviene tenerlas bien diferenciadas antes de empezar a combinarlas en scripts reales de administración de sistemas.
-
+## Estructuras Bash
 ![Los cuatro tipos de estructura de control en un script Bash: secuencial, condicional, repetitiva y función](../assets/img/05script/bash-flujo-control.svg)
+
+Un script de Bash no es más que una lista de comandos guardada en un archivo, pero lo que convierte esa lista en un **programa** capaz de tomar decisiones y adaptarse a distintas situaciones son sus **estructuras de control**. Este apartado las presenta separadas por tipo —secuenciales, condicionales, repetitivas y funciones— porque cada una resuelve un problema distinto y conviene tenerlas bien diferenciadas antes de empezar a combinarlas en scripts reales de administración de sistemas.
 
 - **Estructura secuencial**: ejecución de instrucciones en el orden en que aparecen, sin saltos ni repeticiones.
 - **Estructura condicional**: bloque de código que se ejecuta solo si se cumple (o no) una condición (`if`, `case`).
 - **Estructura repetitiva (bucle)**: bloque de código que se ejecuta varias veces (`for`, `while`, `until`).
 - **Función**: bloque de código con nombre propio, reutilizable y que puede recibir parámetros.
 
-### 👉 Secuenciales
-Una estructura **secuencial** es, simplemente, la ejecución de instrucciones **una detrás de otra, en el orden en que aparecen en el archivo**, sin saltos ni repeticiones. Es la estructura por defecto de cualquier script: si no se usa ningún condicional ni ningún bucle, el intérprete de Bash lee el archivo de arriba abajo y ejecuta cada línea exactamente una vez.
-
+### ⬇️ Secuenciales
 ![Estructura secuencial: variables, entrada, proceso y salida, una instrucción detrás de otra](../assets/img/05script/bash-secuencial.svg)
+
+Una estructura **secuencial** es, simplemente, la ejecución de instrucciones **una detrás de otra, en el orden en que aparecen en el archivo**, sin saltos ni repeticiones. Es la estructura por defecto de cualquier script: si no se usa ningún condicional ni ningún bucle, el intérprete de Bash lee el archivo de arriba abajo y ejecuta cada línea exactamente una vez.
 
 ```bash title="Bash"
 #!/bin/bash
@@ -499,10 +519,10 @@ Al ejecutar este script (`bash informe.sh`{:.yercod}), Bash procesa cada línea 
 
 !!! question "Ejercicios del 01 al 40 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}" 
 
-### 👉 Condicionales
-Una estructura **condicional** permite que el script tome un camino u otro **según se cumpla o no una condición**. Es la herramienta que convierte un script de "hacer siempre lo mismo" en un script que reacciona a la situación real del sistema (¿existe el archivo?, ¿el proceso sigue vivo?, ¿el disco está lleno?).
-
+### 🔀 Condicionales
 ![Tipos de condicional: if, if-else, if-elif-else y case](../assets/img/05script/bash-condicionales.svg)
+
+Una estructura **condicional** permite que el script tome un camino u otro **según se cumpla o no una condición**. Es la herramienta que convierte un script de "hacer siempre lo mismo" en un script que reacciona a la situación real del sistema (¿existe el archivo?, ¿el proceso sigue vivo?, ¿el disco está lleno?).
 
 | Estructura | Cuándo usarla |
 |---|---|
@@ -527,7 +547,36 @@ fi
 
 La estructura evalúa las condiciones **en orden**: si la primera (`if`) es verdadera, ejecuta ese bloque y no comprueba las siguientes; si es falsa, pasa a la primera condición `elif` que encuentre; si ninguna se cumple, ejecuta el bloque `else`. Puede haber tantos `elif` como se necesiten, y tanto `elif` como `else` son opcionales.
 
-#### Comparaciones en Bash
+#### case
+Alternativa a encadenar muchos `elif` cuando se compara una misma variable contra varios valores posibles, similar al `switch` de otros lenguajes:
+
+```bash title="Bash"
+#!/bin/bash
+echo "Selecciona una acción: start|stop|restart|status"
+read accion
+
+case "$accion" in
+    start)
+        echo "Iniciando el servicio..."
+        ;;
+    stop)
+        echo "Deteniendo el servicio..."
+        ;;
+    restart)
+        echo "Reiniciando el servicio..."
+        ;;
+    status)
+        echo "Consultando el estado..."
+        ;;
+    *)
+        echo "Acción no reconocida"
+        ;;
+esac
+```
+
+Cada bloque termina con `;;`, y el patrón `*)` al final actúa como un "en cualquier otro caso", igual que el `else` de un `if`. `case` también admite comodines y varios valores separados por `|` en un mismo patrón (`start|begin) ...;;`).
+
+#### Comparaciones 1
 En Bash, las **comparaciones** se pueden hacer de varias formas según el **tipo de dato** (numérico o de texto) y el **contexto** (condición simple, compuesta, dentro de `[[ ]]`, `(( ))`, etc.).  A continuación se explican las diferencias:
 
 **1 `[ ... ]`{:.yercod}** Los corchetes `[ ]` son en realidad el comando `test` y es la forma tradicional POSIX, necesitan **espacios obligatorios** tras `[` y antes de `]` y admiten comparaciones de **números** y **cadenas** pero no el uso de patrones (**Wildcards**)
@@ -567,21 +616,6 @@ fi
 !!! warning "Ojo"
     Dentro de `(( ))` no se usa `$` delante de las variables.
 
-**RESUMEN**
-
-| Forma        | Tipo de comparación | Usa `$` | Ejemplo válido | Notas |
-|---------------|--------------------|-------------|----------------|-------|
-| `[ ... ]`     | POSIX, genérica    | ✅ Sí        | `[ "$a" -eq "$b" ]` | Más antigua, válida en todos los shells |
-| `[[ ... ]]`   | Bash moderna       | ✅ Sí        | `[[ $a -ge 10 && $b -le 20 ]]` | Más robusta, evita errores de expansión |
-| `(( ... ))`   | Aritmética pura    | 🚫 No        | `(( a < b ))` | Ideal para números enteros |
-| `( ... )`     | Subshell           | ✅ Sí        | `$( comando1; comando2 )` | Ejecuta comandos en un subshell |
-| `(( ... ))`   | Evaluación aritmética | 🚫 No     | `(( total++ ))` | Incrementos y cálculos directos |
-
-| Objetivo | Sintaxis recomendada | Comentario |
-|-----------|----------------------|-------------|
-| Comparar números | `(( a < b ))` o `[ $a -lt $b ]` | Usa `(( ))` si es Bash puro |
-| Comparar cadenas | `[[ $a == "hola" ]]` | Más robusto que `[ ]` |
-
 ```bash title="Bash"
 #!/bin/bash
 archivo="/etc/nginx/nginx.conf"
@@ -605,7 +639,7 @@ fi
 !!! tip "[ ] frente a [[ ]]"
     `[ ]` es POSIX (funciona en cualquier shell compatible), pero `[[ ]]` es una extensión propia de Bash más segura y flexible: permite usar `&&`/`||` directamente dentro de los corchetes, soporta *pattern matching* (`[[ $archivo == *.log ]]`) y **no requiere entrecomillar las variables** para evitar errores si están vacías o contienen espacios. Si el script es exclusivamente para Bash (no necesita ser portable a `sh` o `dash`), `[[ ]]` es la opción recomendada.
 
-#### Comparaciones con comandos
+#### Comparaciones 2 (comandos)
 En la mayoría de lenguajes (Python, Java, C...) **true** y **false** son valores booleanos. En Bash no existen esos valores. Lo que existe es el código de salida (exit code) de cada comando, que es un número:
 
 - **0** → el comando funcionó bien → Bash lo interpreta como verdadero
@@ -667,41 +701,31 @@ fi
 - **`-print`**: Imprime el nombre del archivo encontrado.
 - **`-quit`**: Termina la búsqueda **inmediatamente** después de encontrar la primera coincidencia.
 
-#### case
-Alternativa a encadenar muchos `elif` cuando se compara una misma variable contra varios valores posibles, similar al `switch` de otros lenguajes:
+#### Resumen
+| Forma        | Tipo de comparación | Usa `$` | Ejemplo válido | Notas |
+|---------------|--------------------|-------------|----------------|-------|
+| `[ ... ]`     | POSIX, genérica    | ✅ Sí        | `[ "$a" -eq "$b" ]` | Más antigua, válida en todos los shells |
+| `[[ ... ]]`   | Bash moderna       | ✅ Sí        | `[[ $a -ge 10 && $b -le 20 ]]` | Más robusta, evita errores de expansión |
+| `(( ... ))`   | Aritmética pura    | 🚫 No        | `(( a < b ))` | Ideal para números enteros |
+| `( ... )`     | Subshell           | ✅ Sí        | `$( comando1; comando2 )` | Ejecuta comandos en un subshell |
+| `(( ... ))`   | Evaluación aritmética | 🚫 No     | `(( total++ ))` | Incrementos y cálculos directos |
+| `if comando`  | Código de salida   | —           | `if grep -q "root" /etc/passwd; then` | Se cumple si el comando termina bien (código 0) |
+| `[ -n "$(comando)" ]` | Salida de un comando | ✅ Sí | `[ -n "$(find . -name "*.log")" ]` | Se cumple si el comando muestra algo |
 
-```bash title="Bash"
-#!/bin/bash
-echo "Selecciona una acción: start|stop|restart|status"
-read accion
-
-case "$accion" in
-    start)
-        echo "Iniciando el servicio..."
-        ;;
-    stop)
-        echo "Deteniendo el servicio..."
-        ;;
-    restart)
-        echo "Reiniciando el servicio..."
-        ;;
-    status)
-        echo "Consultando el estado..."
-        ;;
-    *)
-        echo "Acción no reconocida"
-        ;;
-esac
-```
-
-Cada bloque termina con `;;`, y el patrón `*)` al final actúa como un "en cualquier otro caso", igual que el `else` de un `if`. `case` también admite comodines y varios valores separados por `|` en un mismo patrón (`start|begin) ...;;`).
+| Objetivo | Sintaxis recomendada | Comentario |
+|---|---|---|
+| Comparar números | `(( a < b ))` | En `[ ]` sería `[ "$a" -lt "$b" ]` |
+| Comparar cadenas | `[[ $a == "hola" ]]` | Más robusto que `[ ]` |
+| Saber si existe un archivo | `[[ -f "$archivo" ]]` | Con `-d` se comprueba un directorio |
+| Buscar un texto en un archivo | `if grep -q "ERROR" app.log; then` | `-q` no muestra nada, solo devuelve el código de salida |
+| Saber si un equipo responde | `if ping -c 1 8.8.8.8 &> /dev/null; then` | `&> /dev/null` oculta la salida del comando |
 
 !!! question "Ejercicios del 41 al 60 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}" 
 
-### 👉 Repetitivas
-Las estructuras **repetitivas** (bucles) ejecutan un mismo bloque de instrucciones varias veces, evitando repetir código a mano. 
-
+### 🔁 Repetitivas
 ![Comparación de for, while y until: número de vueltas fijo frente a condición evaluada en cada iteración](../assets/img/05script/bash-bucles.svg)
+
+Las estructuras **repetitivas** (bucles) ejecutan un mismo bloque de instrucciones varias veces, evitando repetir código a mano. 
 
 | Estructura | Cuándo se evalúa la condición | Uso típico |
 |---|---|---|
@@ -826,10 +850,10 @@ done
 
 !!! question "Ejercicios del 61 al 80 de la sección [Ejercicios BASH](./100-ejercicios-bash.md){:target="_blank"}" 
 
-### 👉 Funciones
-Una **función** agrupa un bloque de instrucciones bajo un nombre, permitiendo reutilizarlo tantas veces como se necesite sin copiar y pegar código. Es la herramienta que permite que un script crezca en tamaño y complejidad sin volverse ilegible.
-
+### 🧩 Funciones
 ![Llamada a una función con parámetros posicionales y las dos formas de devolver un resultado](../assets/img/05script/bash-funciones.svg)
+
+Una **función** agrupa un bloque de instrucciones bajo un nombre, permitiendo reutilizarlo tantas veces como se necesite sin copiar y pegar código. Es la herramienta que permite que un script crezca en tamaño y complejidad sin volverse ilegible.
 
 #### Declaración y llamada
 Una función debe **declararse antes de ser llamada** en el flujo secuencial del script, Bash lee de arriba abajo, así que si se invoca una función en la línea 5 pero se define en la línea 20, el script fallará con un error de "comando no encontrado".
@@ -1041,6 +1065,8 @@ Bash incluye opciones que ayudan a detectar errores en un script sin necesidad d
     - el punto exacto donde el script falla.
 
 ## 😾 Git
+Un **repositorio** en Git es una estructura que almacena el historial completo de un proyecto: cada cambio, versión y autor queda registrado mediante commits. Puede ser local (en tu equipo) o remoto (en GitHub, GitLab, etc.), permitiendo control de versiones, trabajo con ramas paralelas y colaboración distribuida entre varios desarrolladores.
+
 Git es un sistema de **control de versiones** diseñado para rastrear y gestionar cambios en archivos y proyectos de manera eficiente.  Este ayuda a los desarrolladores y equipos a colaborar de manera eficiente, manteniendo un registro completo de los cambios realizados en un proyecto. Es ideal para proyectos de software, pero también se puede usar para gestionar cualquier tipo de archivo, como documentos, páginas web o incluso proyectos creativos. Su uso garantiza la trazabilidad, la seguridad de los datos y la colaboración efectiva entre equipos.
 
 Todo archivo bajo control de Git pasa por **tres áreas** conceptuales:
@@ -1069,23 +1095,6 @@ git config --list
 
 !!! note "--global frente a configuración local"
     - `--global` guarda la configuración para todos los repositorios del usuario en esa máquina (se almacena en `~/.gitconfig`). Si se omite `--global`, el ajuste solo aplica al repositorio en el que se ejecuta el comando.
-
-#### Repositorios
-Un **repositorio** en Git es una estructura que almacena el historial completo de un proyecto: cada cambio, versión y autor queda registrado mediante commits. Puede ser local (en tu equipo) o remoto (en GitHub, GitLab, etc.), permitiendo control de versiones, trabajo con ramas paralelas y colaboración distribuida entre varios desarrolladores.
-
-| Comando | Acción |
-|---------|--------|
-| `git init` | Inicializa un repositorio Git en el directorio actual. Al ejecutar Git crea una nueva carpeta oculta llamada **.git**, que contiene todos los archivos y configuraciones necesarias para hacer un seguimiento del historial de versiones. A partir de este momento, el directorio se convierte en un repositorio Git, y puedes comenzar a gestionar el código dentro de él. Este es el primer paso para iniciar el control de versiones de cualquier proyecto.|
-| `git clone <url>` | Descarga una copia completa de un repositorio remoto existente, con todo su historial |
-| `git clone <url> <carpeta>` | Igual que el anterior, pero guardando el resultado en una carpeta con el nombre indicado |
-
-```bash title="Bash"
-# Crear un repositorio desde cero en la carpeta actual
-git init
-
-# Clonar un repositorio ya existente en GitHub
-git clone https://github.com/usuario/proyecto.git
-```
 
 ### Ciclo básico
 El ciclo básico de Git consta de tres pasos, que se repiten cada vez que se realiza un avance significativo en el proyecto.
@@ -1201,13 +1210,16 @@ Pasos para resolverlo:
 !!! tip "Los conflictos no son un error, son una pregunta"
     Un conflicto de fusión no significa que algo se haya roto: significa que Git necesita que una persona decida entre dos cambios legítimos que no puede reconciliar por sí solo. Cuanto más pequeños y frecuentes sean los commits, y más se sincronice con `git pull`{:.yercod} antes de empezar a trabajar, menos conflictos —y más sencillos— aparecerán.
 
-### Remotos
+### Repositorios remotos
 Un **repositorio remoto** es una copia del proyecto alojada en un servidor externo, como GitHub o GitLab, que permite colaborar con otras personas, compartir el código y mantener una copia de seguridad fuera del equipo local. Facilita sincronizar cambios entre distintos colaboradores y dispositivos, centralizando el historial del proyecto.
 
 - **`origin`** es el nombre por defecto que Git asigna al repositorio remoto principal cuando se clona o se vincula un proyecto. No es una palabra reservada, sino una convención: al hacer `git clone`{:.yercod}, Git crea automáticamente ese alias apuntando a la URL remota, facilitando comandos como `git push origin main`{:.yercod} sin escribir la URL completa cada vez.
 
 | Comando | Acción |
 |---|---|
+| `git init` | Inicializa un repositorio Git en el directorio actual. Al ejecutar Git crea una nueva carpeta oculta llamada **.git**, que contiene todos los archivos y configuraciones necesarias para hacer un seguimiento del historial de versiones. A partir de este momento, el directorio se convierte en un repositorio Git, y puedes comenzar a gestionar el código dentro de él. Este es el primer paso para iniciar el control de versiones de cualquier proyecto.|
+| `git clone <url>` | Descarga una copia completa de un repositorio remoto existente, con todo su historial |
+| `git clone <url> <carpeta>` | Igual que el anterior, pero guardando el resultado en una carpeta con el nombre indicado |
 | `git remote -v` | Muestra las URL remotas configuradas (normalmente `origin`) |
 | `git remote add origin <url>` | Asocia un repositorio remoto a un repositorio local recién creado con `git init` |
 | `git push` | Sube los commits locales al repositorio remoto |
@@ -1217,7 +1229,15 @@ Un **repositorio remoto** es una copia del proyecto alojada en un servidor exter
 | `git pull origin nombre_rama` | Traer y fusionar cambios de una rama remota a tu rama local. (**Descargar**) |
 | `git fetch` | Descarga los cambios del remoto sin fusionarlos todavía, para poder revisarlos antes |
 
-![Otigin](../assets/img/05script/git-03-origin.jpg)
+```bash title="Bash"
+# Crear un repositorio desde cero en la carpeta actual
+git init
+
+# Clonar un repositorio ya existente en GitHub
+git clone https://github.com/usuario/proyecto.git
+```
+
+![Origin](../assets/img/05script/git-03-origin.jpg)
 
 !!! warning "Cuidado con git push --force"
     `git push --force`{:.yercod} sobrescribe el historial remoto con el historial local, **incluso si eso hace desaparecer commits que ya habían subido otras personas**. Nunca debe usarse sobre una rama compartida sin avisar al equipo. La alternativa más segura es `git push --force-with-lease`{:.yercod}, que aborta la operación si detecta que el remoto tiene commits que tu copia local no conoce todavía.
@@ -1258,7 +1278,7 @@ La autenticación SSH con GitHub te permite establecer una conexión segura entr
 ![Github](../assets/img/05script/git-06.jpg)
 
 ### Subir un repositorio
-Partimos de la carpeta `nombrescript` del [Hola mundo](#hola-mundo), con Git ya [configurado](#primeros-pasos_1).
+Partimos de la carpeta `nombrescript` del [Hola mundo](#hola-mundo), con Git ya [configurado](#primeros-pasos).
 
 #### Repositorio local y primer commit
 Dentro de la carpeta `nombrescript`, desde la terminal integrada de VS Code, convertimos la carpeta en un repositorio Git y guardamos el primer commit con el ciclo básico:
@@ -1388,20 +1408,41 @@ Lenguaje de marcado ligero diseñado para ser fácil de leer y escribir, utiliza
 
 Su uso es muy común en plataformas de colaboración en línea, como GitHub, Reddit, y muchas otras, donde los usuarios pueden escribir documentos, comentarios o documentación técnica de manera sencilla y efectiva. Los desarrolladores lo utilizan para escribir archivos README, documentación de proyectos o incluso para redactar mensajes en foros y blogs. La principal ventaja de Markdown es que, aunque se usa para generar contenido con formato, el texto es legible y fácilmente editable como texto plano. Además, se puede convertir de manera eficiente a otros formatos, como HTML, lo que lo convierte en una herramienta muy popular para crear contenido web.
 
-**SINTAXIS BÁSICAS**
+**Sintaxis básica**
 
-| Element         | Markdown Syntax                           |
-|-----------------|-------------------------------------------|
-| **Heading**     | `# H1` `## H2` `### H3`             |
-| **Bold**        | `**bold text**`                           |
-| **Italic**      | `*italicized text*`                       |
-| **Blockquote**  | `> blockquote`                            |
-| **Lista ordenada**| `1. First item`<br>`2. Second item`<br>`3. Third item` |
-| **Lista desordenada**| `- First item`<br>`- Second item`<br>`- Third item` |
-| **Código**        | `` `code` ``                              |
-| **Línea Horizontal** | `---`                                  |
-| **Enlace**        | `[title](https://www.example.com)`        |
-| **Imagen**       | `![alt text](image.jpg)`                  |
+| Elemento | Sintaxis | Elemento | Sintaxis |
+|---|---|---|---|
+| **Encabezados** | `# H1`<br>`## H2`<br>`### H3` | **Cita** | `> cita` |
+| **Negrita** | `**texto**` | **Código** | `` `código` `` |
+| **Cursiva** | `*texto*` | **Línea horizontal** | `---` |
+| **Lista ordenada** | `1. Primero`<br>`2. Segundo` | **Enlace** | `[título](https://www.example.com)` |
+| **Lista desordenada** | `- Primero`<br>`- Segundo` | **Imagen** | `![descripción](imagen.jpg)` |
+
+Este archivo de ejemplo usa todos los elementos de la tabla:
+
+```markdown title="README.md"
+# Mis scripts de Bash
+
+Scripts del módulo **ADD**, escritos en *Bash*.
+
+## Contenido
+
+- `hola.sh`: muestra un saludo.
+- `ficha.sh`: pide unos datos y los muestra.
+
+### Cómo se ejecutan
+
+1. Dar permiso de ejecución: `chmod +x hola.sh`
+2. Ejecutar el script: `./hola.sh`
+
+> Prueba cada script antes de subirlo a GitHub.
+
+---
+
+![Captura del resultado](captura.png)
+
+Más información en la [guía de Markdown](https://docs.github.com/es/get-started/writing-on-github).
+```
 
 ## 🔗 Recursos
 
